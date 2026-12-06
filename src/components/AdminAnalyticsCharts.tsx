@@ -587,7 +587,7 @@ export const AdminAnalyticsCharts: React.FC<AdminAnalyticsChartsProps> = ({
                   tick={{ fontSize: 11, fill: '#212529', fontWeight: 500 }}
                   angle={-20}
                   textAnchor="end"
-                  height={48}
+                  height={64}
                   interval={0}
                 />
                 <YAxis

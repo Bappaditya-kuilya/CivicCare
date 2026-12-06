@@ -146,7 +146,7 @@ export const CivicAiChatbot: React.FC<CivicAiChatbotProps> = ({
         <button
           type="button"
           onClick={() => onToggleOpen(true)}
-          className="fixed bottom-16 md:bottom-6 right-4 sm:right-5 z-40 h-11 sm:h-12 px-3.5 sm:px-4 rounded-[12px] bg-[#171925] hover:bg-[#ffc93c] text-[#212529] shadow-lg border border-[#222431] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+          className="fixed bottom-16 md:bottom-6 right-4 sm:right-5 z-40 h-11 sm:h-12 px-3.5 sm:px-4 rounded-[12px] bg-[#171925] hover:bg-[#ffc93c] text-[#f4f5f8] hover:text-[#212529] shadow-lg border border-[#222431] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
         >
           <Bot className="w-4 h-4 sm:w-5 sm:h-5 text-[#f5d778]" />
           <span>CivicCare AI Chat</span>
