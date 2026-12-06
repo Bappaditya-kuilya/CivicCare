@@ -244,13 +244,13 @@ export default function App() {
   const isAdminActive = route.name === 'admin';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f5f8] text-[#17181d] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#f4f5f8] text-[#212529] overflow-x-hidden">
       {/* Top Bar (Strictly 3 zones separated by gap-8 per Top Bar Contract & design.md Section 5) */}
-      <header className="h-[56px] bg-white border-b border-[#d8dbe2] px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-8 sticky top-0 z-30">
+      <header className="h-[60px] bg-[#212529] border-b border-[#212529] px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-8 sticky top-0 z-30">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#/user"
-          className="text-[15px] sm:text-[16px] font-bold tracking-tight text-[#17181d] whitespace-nowrap shrink-0"
+          className="text-[15px] sm:text-[16px] font-black tracking-tight text-white whitespace-nowrap shrink-0"
         >
           CivicCare Haldia
         </a>
@@ -258,13 +258,13 @@ export default function App() {
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-[#5e606b]"
+          className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-[#d5d8dd]"
         >
           <a
             href="#/user"
-            className={`hover:text-[#17181d] transition-colors whitespace-nowrap shrink-0 ${
+            className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${
               isUserDashboardActive
-                ? 'text-[#4f46c8] font-semibold underline underline-offset-4'
+                ? 'text-[#ffc93c] font-semibold underline underline-offset-4'
                 : ''
             }`}
           >
@@ -272,24 +272,24 @@ export default function App() {
           </a>
           <a
             href="#/"
-            className={`hover:text-[#17181d] transition-colors whitespace-nowrap shrink-0 ${
-              isReportActive ? 'text-[#4f46c8] font-semibold underline underline-offset-4' : ''
+            className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+              isReportActive ? 'text-[#ffc93c] font-semibold underline underline-offset-4' : ''
             }`}
           >
             Report Issue
           </a>
           <a
             href="#/track"
-            className={`hover:text-[#17181d] transition-colors whitespace-nowrap shrink-0 ${
-              isTrackActive ? 'text-[#4f46c8] font-semibold underline underline-offset-4' : ''
+            className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+              isTrackActive ? 'text-[#ffc93c] font-semibold underline underline-offset-4' : ''
             }`}
           >
             Track by ID
           </a>
           <a
             href="#/admin"
-            className={`hover:text-[#17181d] transition-colors whitespace-nowrap shrink-0 ${
-              isAdminActive ? 'text-[#4f46c8] font-semibold underline underline-offset-4' : ''
+            className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+              isAdminActive ? 'text-[#ffc93c] font-semibold underline underline-offset-4' : ''
             }`}
           >
             Admin Panel
@@ -297,7 +297,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setAiChatOpen((prev) => !prev)}
-            className="hover:text-[#17181d] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             AI Assistant
           </button>
@@ -310,7 +310,7 @@ export default function App() {
             type="button"
             onClick={handleSignOutSite}
             title="Sign out and return to login screen"
-            className="md:hidden h-9 px-2.5 rounded-[8px] border border-[#d8dbe2] bg-[#f7f8fb] hover:bg-[#fdeceb] text-[#17181d] hover:text-[#c7342e] text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+            className="md:hidden h-9 px-2.5 rounded-[8px] border border-[#dfe2e6] bg-[#f7f8fb] hover:bg-[#fdeceb] text-[#212529] hover:text-[#c7342e] text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -318,7 +318,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setWalkthroughOpen(true)}
-            className="h-9 px-3 sm:px-3.5 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-xs font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="h-9 px-3 sm:px-3.5 rounded-full bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-xs font-bold shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             3-Min Demo Guide
           </button>
@@ -336,20 +336,20 @@ export default function App() {
         {/* Persistent Left Sidebar (Desktop >= 768px) */}
         <aside
           aria-label="Workspace Sidebar"
-          className="hidden md:flex md:w-[228px] bg-white border-r border-[#d8dbe2] flex-col justify-between p-3 shrink-0"
+          className="hidden md:flex md:w-[228px] bg-white border-r border-[#dfe2e6] flex-col justify-between p-3 shrink-0"
         >
           <div className="space-y-5">
             {/* Resident User Panel Navigation */}
             <div className="space-y-1">
-              <div className="px-3 py-1.5 text-xs font-semibold text-[#858793]">
+              <div className="px-3 py-1.5 text-xs font-semibold text-[#6b7078]">
                 User Panel (Resident)
               </div>
               <a
                 href="#/user"
                 className={`h-[38px] px-3 rounded-[8px] text-sm font-medium flex items-center gap-2.5 transition-colors whitespace-nowrap ${
                   isUserDashboardActive
-                    ? 'bg-[#e8e8fb] text-[#4f46c8] font-semibold'
-                    : 'text-[#5e606b] hover:bg-[#f7f8fb] hover:text-[#17181d]'
+                    ? 'bg-[#fff4d1] text-[#8a5a00] font-semibold'
+                    : 'text-[#4f5560] hover:bg-[#f7f8fb] hover:text-[#212529]'
                 }`}
               >
                 <LayoutDashboard className="w-4 h-4 shrink-0" />
@@ -360,8 +360,8 @@ export default function App() {
                 href="#/"
                 className={`h-[38px] px-3 rounded-[8px] text-sm font-medium flex items-center gap-2.5 transition-colors whitespace-nowrap ${
                   isReportActive
-                    ? 'bg-[#e8e8fb] text-[#4f46c8] font-semibold'
-                    : 'text-[#5e606b] hover:bg-[#f7f8fb] hover:text-[#17181d]'
+                    ? 'bg-[#fff4d1] text-[#8a5a00] font-semibold'
+                    : 'text-[#4f5560] hover:bg-[#f7f8fb] hover:text-[#212529]'
                 }`}
               >
                 <FilePlus2 className="w-4 h-4 shrink-0" />
@@ -372,8 +372,8 @@ export default function App() {
                 href="#/track"
                 className={`h-[38px] px-3 rounded-[8px] text-sm font-medium flex items-center gap-2.5 transition-colors whitespace-nowrap ${
                   isTrackActive
-                    ? 'bg-[#e8e8fb] text-[#4f46c8] font-semibold'
-                    : 'text-[#5e606b] hover:bg-[#f7f8fb] hover:text-[#17181d]'
+                    ? 'bg-[#fff4d1] text-[#8a5a00] font-semibold'
+                    : 'text-[#4f5560] hover:bg-[#f7f8fb] hover:text-[#212529]'
                 }`}
               >
                 <Search className="w-4 h-4 shrink-0" />
@@ -385,8 +385,8 @@ export default function App() {
                 onClick={() => setAiChatOpen(true)}
                 className={`w-full h-[38px] px-3 rounded-[8px] text-sm font-medium flex items-center gap-2.5 transition-colors whitespace-nowrap cursor-pointer ${
                   aiChatOpen
-                    ? 'bg-[#e8e8fb] text-[#4f46c8] font-semibold'
-                    : 'text-[#5e606b] hover:bg-[#f7f8fb] hover:text-[#17181d]'
+                    ? 'bg-[#fff4d1] text-[#8a5a00] font-semibold'
+                    : 'text-[#4f5560] hover:bg-[#f7f8fb] hover:text-[#212529]'
                 }`}
               >
                 <Bot className="w-4 h-4 shrink-0" />
@@ -396,15 +396,15 @@ export default function App() {
 
             {/* Authority Admin Panel Navigation */}
             <div className="space-y-1">
-              <div className="px-3 py-1.5 text-xs font-semibold text-[#858793]">
+              <div className="px-3 py-1.5 text-xs font-semibold text-[#6b7078]">
                 Admin Panel (Authority)
               </div>
               <a
                 href="#/admin"
                 className={`h-[38px] px-3 rounded-[8px] text-sm font-medium flex items-center gap-2.5 transition-colors whitespace-nowrap ${
                   isAdminActive
-                    ? 'bg-[#e8e8fb] text-[#4f46c8] font-semibold'
-                    : 'text-[#5e606b] hover:bg-[#f7f8fb] hover:text-[#17181d]'
+                    ? 'bg-[#fff4d1] text-[#8a5a00] font-semibold'
+                    : 'text-[#4f5560] hover:bg-[#f7f8fb] hover:text-[#212529]'
                 }`}
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -414,7 +414,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setWalkthroughOpen(true)}
-                className="w-full h-[38px] px-3 rounded-[8px] text-sm font-medium flex items-center gap-2.5 text-[#5e606b] hover:bg-[#f7f8fb] hover:text-[#17181d] transition-colors whitespace-nowrap cursor-pointer"
+                className="w-full h-[38px] px-3 rounded-[8px] text-sm font-medium flex items-center gap-2.5 text-[#4f5560] hover:bg-[#f7f8fb] hover:text-[#212529] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Compass className="w-4 h-4 shrink-0" />
                 <span>Demo Checklist</span>
@@ -422,12 +422,12 @@ export default function App() {
             </div>
 
             {/* Firebase Authority Key Quick Box */}
-            <div className="pt-2 border-t border-[#d8dbe2] px-3 space-y-2">
-              <div className="text-xs font-semibold text-[#858793] flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-[#4f46c8]" />
+            <div className="pt-2 border-t border-[#dfe2e6] px-3 space-y-2">
+              <div className="text-xs font-semibold text-[#6b7078] flex items-center gap-1.5">
+                <KeyRound className="w-3.5 h-3.5 text-[#8a5a00]" />
                 <span>Authority Master Key</span>
               </div>
-              <div className="p-2 rounded-[6px] bg-[#f7f8fb] border border-[#d8dbe2] font-mono text-[11px] font-bold text-[#4f46c8] select-all">
+              <div className="p-2 rounded-[6px] bg-[#f7f8fb] border border-[#dfe2e6] font-mono text-[11px] font-bold text-[#8a5a00] select-all">
                 {MASTER_AUTHORITY_KEY}
               </div>
             </div>
@@ -435,14 +435,14 @@ export default function App() {
 
           {/* Signed-In Session Card & Sign Out */}
           <div className="space-y-2">
-            <div className="p-3 rounded-[10px] bg-[#f7f8fb] border border-[#d8dbe2] text-xs space-y-2">
+            <div className="p-3 rounded-[10px] bg-[#f7f8fb] border border-[#dfe2e6] text-xs space-y-2">
               <div className="flex items-center gap-2 min-w-0">
                 <UserCheck className="w-4 h-4 text-[#127848] shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-semibold text-[#17181d] truncate">
+                  <div className="font-semibold text-[#212529] truncate">
                     {activeUserDisplay}
                   </div>
-                  <div className="text-[11px] text-[#858793] truncate">
+                  <div className="text-[11px] text-[#6b7078] truncate">
                     {portalSession?.role === 'authority'
                       ? 'Ward Authority Session'
                       : 'Verified Citizen Session'}
@@ -452,19 +452,19 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleSignOutSite}
-                className="w-full h-8 px-2.5 rounded-[6px] bg-white hover:bg-[#fdeceb] border border-[#d8dbe2] hover:border-[#f5c2c0] text-xs font-semibold text-[#c7342e] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full h-8 px-2.5 rounded-[6px] bg-white hover:bg-[#fdeceb] border border-[#dfe2e6] hover:border-[#f5c2c0] text-xs font-semibold text-[#c7342e] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
               </button>
             </div>
 
-            <div className="p-2.5 rounded-[10px] bg-[#f7f8fb] border border-[#d8dbe2] text-xs text-[#5e606b] space-y-0.5">
-              <div className="flex items-center gap-1.5 font-semibold text-[#17181d]">
-                <Building2 className="w-3.5 h-3.5 text-[#4f46c8]" />
+            <div className="p-2.5 rounded-[10px] bg-[#f7f8fb] border border-[#dfe2e6] text-xs text-[#4f5560] space-y-0.5">
+              <div className="flex items-center gap-1.5 font-semibold text-[#212529]">
+                <Building2 className="w-3.5 h-3.5 text-[#8a5a00]" />
                 <span>User + Admin + Gemini AI</span>
               </div>
-              <div className="text-[11px] text-[#858793]">
+              <div className="text-[11px] text-[#6b7078]">
                 28 Haldia issues · Live GPS &amp; Real Photos
               </div>
             </div>
@@ -543,12 +543,12 @@ export default function App() {
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 h-14 bg-white border-t border-[#d8dbe2] grid grid-cols-5 z-30"
+        className="md:hidden fixed bottom-0 inset-x-0 h-14 bg-white border-t border-[#dfe2e6] grid grid-cols-5 z-30"
       >
         <a
           href="#/user"
           className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
-            isUserDashboardActive ? 'text-[#4f46c8] font-semibold' : 'text-[#5e606b]'
+            isUserDashboardActive ? 'text-[#8a5a00] font-semibold' : 'text-[#4f5560]'
           }`}
         >
           <LayoutDashboard className="w-4 h-4" />
@@ -557,7 +557,7 @@ export default function App() {
         <a
           href="#/"
           className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
-            isReportActive ? 'text-[#4f46c8] font-semibold' : 'text-[#5e606b]'
+            isReportActive ? 'text-[#8a5a00] font-semibold' : 'text-[#4f5560]'
           }`}
         >
           <FilePlus2 className="w-4 h-4" />
@@ -566,7 +566,7 @@ export default function App() {
         <a
           href="#/track"
           className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
-            isTrackActive ? 'text-[#4f46c8] font-semibold' : 'text-[#5e606b]'
+            isTrackActive ? 'text-[#8a5a00] font-semibold' : 'text-[#4f5560]'
           }`}
         >
           <Search className="w-4 h-4" />
@@ -575,7 +575,7 @@ export default function App() {
         <a
           href="#/admin"
           className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
-            isAdminActive ? 'text-[#4f46c8] font-semibold' : 'text-[#5e606b]'
+            isAdminActive ? 'text-[#8a5a00] font-semibold' : 'text-[#4f5560]'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -585,7 +585,7 @@ export default function App() {
           type="button"
           onClick={() => setAiChatOpen((prev) => !prev)}
           className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium cursor-pointer ${
-            aiChatOpen ? 'text-[#4f46c8] font-semibold' : 'text-[#5e606b]'
+            aiChatOpen ? 'text-[#8a5a00] font-semibold' : 'text-[#4f5560]'
           }`}
         >
           <Bot className="w-4 h-4" />

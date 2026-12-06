@@ -170,24 +170,24 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f8] text-[#17181d] flex flex-col justify-between p-4 sm:p-6 md:p-10 overflow-x-hidden">
+    <div className="min-h-screen bg-[#2b3038] bg-[url(/assets/topo-hero.png)] bg-cover bg-center text-white flex flex-col justify-between p-4 sm:p-6 md:p-10 overflow-x-hidden">
       {/* Top Minimal Brand Bar */}
-      <header className="max-w-[1120px] w-full mx-auto flex items-center justify-between gap-4 pb-4 border-b border-[#d8dbe2]">
+      <header className="max-w-[1120px] w-full mx-auto flex items-center justify-between gap-4 pb-4 border-b border-white/15">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-[8px] bg-[#4f46c8] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+          <div className="w-8 h-8 rounded-[8px] bg-[#ffc93c] text-[#212529] flex items-center justify-center font-bold text-sm shadow-xs">
             CC
           </div>
           <div>
-            <div className="text-sm sm:text-base font-bold tracking-tight text-[#17181d]">
+            <div className="text-sm sm:text-base font-black tracking-tight text-white">
               CivicCare Haldia
             </div>
-            <div className="text-[11px] text-[#5e606b]">
+            <div className="text-[11px] text-[#d5d8dd]">
               Municipal Civic Issue Tracker &amp; Real-Time Dispatch
             </div>
           </div>
         </div>
-        <div className="text-xs font-medium text-[#5e606b] hidden sm:flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#4f46c8]" />
+        <div className="text-xs font-medium text-[#d5d8dd] hidden sm:flex items-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-[#8a5a00]" />
           <span>Secured by Firebase Authentication &amp; Cloud Firestore</span>
         </div>
       </header>
@@ -196,51 +196,51 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       <main className="max-w-[1120px] w-full mx-auto my-auto py-6 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         {/* Left Column: CivicCare Haldia Platform Overview (5 cols on desktop) */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#4f46c8]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#ffc93c]">
             <Building2 className="w-4 h-4 shrink-0" />
             <span>Haldia Municipality · Citizen &amp; Authority Portal</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#17181d] leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight text-[#f9d27c] leading-[1.1]">
             Sign in to access CivicCare Haldia
           </h1>
 
-          <p className="text-xs sm:text-sm text-[#5e606b] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#d5d8dd] leading-relaxed">
             Authenticate via Firebase to report civic infrastructure issues with live GPS &amp; real camera photos, track timestamped resolution logs, or manage municipal ward dispatch queues.
           </p>
 
           <div className="space-y-3 pt-1">
-            <div className="p-3.5 rounded-[10px] bg-white border border-[#d8dbe2] flex items-start gap-3">
-              <MapPin className="w-4 h-4 text-[#4f46c8] shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-[10px] bg-white border border-[#dfe2e6] flex items-start gap-3">
+              <MapPin className="w-4 h-4 text-[#8a5a00] shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-bold text-[#17181d]">
+                <div className="text-xs font-bold text-[#212529]">
                   Real-Time GPS &amp; Verified Field Photos
                 </div>
-                <p className="text-[11px] text-[#5e606b] mt-0.5 leading-relaxed">
+                <p className="text-[11px] text-[#4f5560] mt-0.5 leading-relaxed">
                   Pin exact Haldia ward coordinates on OpenStreetMap or Esri Satellite imagery and attach camera evidence.
                 </p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-[10px] bg-white border border-[#d8dbe2] flex items-start gap-3">
+            <div className="p-3.5 rounded-[10px] bg-white border border-[#dfe2e6] flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-[#127848] shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-bold text-[#17181d]">
+                <div className="text-xs font-bold text-[#212529]">
                   Complete Timestamped Activity Audit Trail
                 </div>
-                <p className="text-[11px] text-[#5e606b] mt-0.5 leading-relaxed">
+                <p className="text-[11px] text-[#4f5560] mt-0.5 leading-relaxed">
                   Every issue tracks `Reported` → `In Progress` → `Resolved` milestones with verified SLA turnaround times.
                 </p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-[10px] bg-white border border-[#d8dbe2] flex items-start gap-3">
-              <Sparkles className="w-4 h-4 text-[#4f46c8] shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-[10px] bg-white border border-[#dfe2e6] flex items-start gap-3">
+              <Sparkles className="w-4 h-4 text-[#8a5a00] shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-bold text-[#17181d]">
+                <div className="text-xs font-bold text-[#212529]">
                   Instant Multilingual AI Civic Assistant
                 </div>
-                <p className="text-[11px] text-[#5e606b] mt-0.5 leading-relaxed">
+                <p className="text-[11px] text-[#4f5560] mt-0.5 leading-relaxed">
                   Draft civic reports and query ward statuses in English, Bengali (বাংলা), and Hindi (हिन्दी).
                 </p>
               </div>
@@ -249,9 +249,9 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         </div>
 
         {/* Right Column: Interactive Firebase Login Card (7 cols on desktop) */}
-        <div className="lg:col-span-7 bg-white border border-[#d8dbe2] rounded-[14px] p-5 sm:p-7 shadow-sm space-y-5">
+        <div className="lg:col-span-7 bg-white border border-[#dfe2e6] rounded-[14px] p-5 sm:p-7 shadow-sm space-y-5">
           {/* Role Switcher Tabs */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#f4f5f8] rounded-[10px] border border-[#d8dbe2]">
+          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#f4f5f8] rounded-[10px] border border-[#dfe2e6]">
             <button
               type="button"
               onClick={() => {
@@ -260,8 +260,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({
               }}
               className={`h-10 px-3 rounded-[8px] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                 activeTab === 'citizen'
-                  ? 'bg-white text-[#4f46c8] shadow-xs'
-                  : 'text-[#5e606b] hover:text-[#17181d]'
+                  ? 'bg-white text-[#8a5a00] shadow-xs'
+                  : 'text-[#4f5560] hover:text-[#212529]'
               }`}
             >
               <UserIcon className="w-4 h-4 shrink-0" />
@@ -275,8 +275,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({
               }}
               className={`h-10 px-3 rounded-[8px] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                 activeTab === 'authority'
-                  ? 'bg-white text-[#4f46c8] shadow-xs'
-                  : 'text-[#5e606b] hover:text-[#17181d]'
+                  ? 'bg-white text-[#8a5a00] shadow-xs'
+                  : 'text-[#4f5560] hover:text-[#212529]'
               }`}
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -297,10 +297,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           {activeTab === 'citizen' ? (
             <div className="space-y-4">
               <div className="space-y-1">
-                <h2 className="text-base sm:text-lg font-bold text-[#17181d]">
+                <h2 className="text-base sm:text-lg font-bold text-[#212529]">
                   Sign In as a Haldia Citizen
                 </h2>
-                <p className="text-xs text-[#5e606b]">
+                <p className="text-xs text-[#4f5560]">
                   Sign in with Google or Firebase Email &amp; Password to unlock the Citizen Dashboard, Report Wizard, and Live Ward Map.
                 </p>
               </div>
@@ -310,7 +310,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 type="button"
                 disabled={authLoading}
                 onClick={() => handleGoogleSignIn('citizen')}
-                className="w-full h-11 px-4 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2.5 shadow-xs transition-colors cursor-pointer"
+                className="w-full h-11 px-4 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] disabled:opacity-60 text-[#212529] text-sm font-semibold flex items-center justify-center gap-2.5 shadow-xs transition-colors cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
                 <span>
@@ -321,11 +321,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({
               </button>
 
               <div className="relative flex py-1 items-center">
-                <div className="flex-grow border-t border-[#d8dbe2]" />
-                <span className="flex-shrink mx-3 text-[11px] font-medium text-[#858793] uppercase tracking-wider">
+                <div className="flex-grow border-t border-[#dfe2e6]" />
+                <span className="flex-shrink mx-3 text-[11px] font-medium text-[#6b7078] uppercase tracking-wider">
                   Or Firebase Email &amp; Password
                 </span>
-                <div className="flex-grow border-t border-[#d8dbe2]" />
+                <div className="flex-grow border-t border-[#dfe2e6]" />
               </div>
 
               {/* Firebase Email & Password Form */}
@@ -334,7 +334,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <div>
                     <label
                       htmlFor="citizen-name-input"
-                      className="block text-xs font-semibold text-[#17181d] mb-1"
+                      className="block text-xs font-semibold text-[#212529] mb-1"
                     >
                       Resident Name
                     </label>
@@ -344,25 +344,25 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       value={citizenName}
                       onChange={(e) => setCitizenName(e.target.value)}
                       placeholder="Bappaditya Kuilya"
-                      className="w-full h-10 px-3 rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2] text-xs sm:text-sm text-[#17181d] focus:bg-white focus:outline-none focus:border-[#4f46c8]"
+                      className="w-full h-10 px-3 rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6] text-xs sm:text-sm text-[#212529] focus:bg-white focus:outline-none focus:border-[#ffc93c]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="citizen-email-input"
-                      className="block text-xs font-semibold text-[#17181d] mb-1"
+                      className="block text-xs font-semibold text-[#212529] mb-1"
                     >
                       Email Address
                     </label>
                     <div className="relative">
-                      <Mail className="w-3.5 h-3.5 text-[#858793] absolute left-3 top-3" />
+                      <Mail className="w-3.5 h-3.5 text-[#6b7078] absolute left-3 top-3" />
                       <input
                         id="citizen-email-input"
                         type="email"
                         value={citizenEmail}
                         onChange={(e) => setCitizenEmail(e.target.value)}
                         placeholder="bappadityakuilya@gmail.com"
-                        className="w-full h-10 pl-8 pr-3 rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2] text-xs sm:text-sm text-[#17181d] focus:bg-white focus:outline-none focus:border-[#4f46c8]"
+                        className="w-full h-10 pl-8 pr-3 rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6] text-xs sm:text-sm text-[#212529] focus:bg-white focus:outline-none focus:border-[#ffc93c]"
                       />
                     </div>
                   </div>
@@ -371,19 +371,19 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 <div>
                   <label
                     htmlFor="citizen-password-input"
-                    className="block text-xs font-semibold text-[#17181d] mb-1"
+                    className="block text-xs font-semibold text-[#212529] mb-1"
                   >
                     Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-3.5 h-3.5 text-[#858793] absolute left-3 top-3" />
+                    <Lock className="w-3.5 h-3.5 text-[#6b7078] absolute left-3 top-3" />
                     <input
                       id="citizen-password-input"
                       type="password"
                       value={citizenPassword}
                       onChange={(e) => setCitizenPassword(e.target.value)}
                       placeholder="Enter password (min 6 chars)"
-                      className="w-full h-10 pl-8 pr-3 rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2] text-xs sm:text-sm text-[#17181d] focus:bg-white focus:outline-none focus:border-[#4f46c8]"
+                      className="w-full h-10 pl-8 pr-3 rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6] text-xs sm:text-sm text-[#212529] focus:bg-white focus:outline-none focus:border-[#ffc93c]"
                     />
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full h-10 px-4 rounded-[8px] bg-[#17181d] hover:bg-[#2c2e37] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full h-10 px-4 rounded-[8px] bg-[#212529] hover:bg-[#2c2e37] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <span>
                     {authLoading
@@ -405,10 +405,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           ) : (
             <div className="space-y-4">
               <div className="space-y-1">
-                <h2 className="text-base sm:text-lg font-bold text-[#17181d]">
+                <h2 className="text-base sm:text-lg font-bold text-[#212529]">
                   Sign In as Municipal Ward Authority
                 </h2>
-                <p className="text-xs text-[#5e606b]">
+                <p className="text-xs text-[#4f5560]">
                   Authenticate with your authorized Google Officer account or verify the Authority Master Key to unlock the Ward Dispatch Console.
                 </p>
               </div>
@@ -418,7 +418,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 type="button"
                 disabled={authLoading}
                 onClick={() => handleGoogleSignIn('authority')}
-                className="w-full h-11 px-4 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2.5 shadow-xs transition-colors cursor-pointer"
+                className="w-full h-11 px-4 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] disabled:opacity-60 text-[#212529] text-sm font-semibold flex items-center justify-center gap-2.5 shadow-xs transition-colors cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
                 <span>
@@ -429,11 +429,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({
               </button>
 
               <div className="relative flex py-1 items-center">
-                <div className="flex-grow border-t border-[#d8dbe2]" />
-                <span className="flex-shrink mx-3 text-[11px] font-medium text-[#858793] uppercase tracking-wider">
+                <div className="flex-grow border-t border-[#dfe2e6]" />
+                <span className="flex-shrink mx-3 text-[11px] font-medium text-[#6b7078] uppercase tracking-wider">
                   Or Authority Master Key
                 </span>
-                <div className="flex-grow border-t border-[#d8dbe2]" />
+                <div className="flex-grow border-t border-[#dfe2e6]" />
               </div>
 
               {/* Option 2: Authority Master Key Form */}
@@ -442,15 +442,15 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <div className="flex items-center justify-between mb-1">
                     <label
                       htmlFor="entry-master-key-input"
-                      className="text-xs font-semibold text-[#17181d] flex items-center gap-1.5"
+                      className="text-xs font-semibold text-[#212529] flex items-center gap-1.5"
                     >
-                      <KeyRound className="w-3.5 h-3.5 text-[#4f46c8]" />
+                      <KeyRound className="w-3.5 h-3.5 text-[#8a5a00]" />
                       <span>Authority Master Key</span>
                     </label>
                     <button
                       type="button"
                       onClick={handleCopyMasterKey}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4f46c8] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8a5a00] hover:underline cursor-pointer"
                     >
                       {copiedKey ? (
                         <>
@@ -471,14 +471,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     value={keyInput}
                     onChange={(e) => setKeyInput(e.target.value)}
                     placeholder="Enter NOVA-HALDIA-KEY-2026"
-                    className="w-full h-10 px-3 rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2] font-mono text-xs sm:text-sm text-[#17181d] focus:bg-white focus:outline-none focus:border-[#4f46c8]"
+                    className="w-full h-10 px-3 rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6] font-mono text-xs sm:text-sm text-[#212529] focus:bg-white focus:outline-none focus:border-[#ffc93c]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full h-10 px-4 rounded-[8px] bg-[#17181d] hover:bg-[#2c2e37] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full h-10 px-4 rounded-[8px] bg-[#212529] hover:bg-[#2c2e37] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <span>Verify Key &amp; Enter Authority Console</span>
                   <ArrowRight className="w-4 h-4" />
@@ -490,7 +490,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="max-w-[1120px] w-full mx-auto pt-4 border-t border-[#d8dbe2] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#858793]">
+      <footer className="max-w-[1120px] w-full mx-auto pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#c3c7cd]">
         <span>CivicCare Haldia · Municipal Issue Tracking &amp; Priority Triage</span>
         <span>28 Active Seeded Ward Issues · Live OpenStreetMap &amp; Esri Satellite</span>
       </footer>

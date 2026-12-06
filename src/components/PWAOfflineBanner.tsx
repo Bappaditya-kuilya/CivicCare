@@ -127,9 +127,9 @@ export const PWAInstallButton: React.FC = () => {
         type="button"
         onClick={handleClick}
         title="Install CivicCare Haldia for offline access"
-        className="hidden sm:inline-flex h-9 px-3 rounded-[8px] border border-[#d8dbe2] bg-[#f7f8fb] hover:bg-[#e8e8fb] text-[#17181d] hover:text-[#4f46c8] text-xs font-semibold items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        className="hidden sm:inline-flex h-9 px-3 rounded-[8px] border border-[#dfe2e6] bg-[#f7f8fb] hover:bg-[#fff4d1] text-[#212529] hover:text-[#8a5a00] text-xs font-semibold items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
-        <Download className="w-3.5 h-3.5 text-[#4f46c8]" />
+        <Download className="w-3.5 h-3.5 text-[#8a5a00]" />
         <span>Install App</span>
       </button>
 
@@ -139,34 +139,34 @@ export const PWAInstallButton: React.FC = () => {
           onClick={() => setShowGuide(false)}
         >
           <div
-            className="w-full max-w-md rounded-[12px] bg-white border border-[#d8dbe2] p-5 shadow-xl space-y-3"
+            className="w-full max-w-md rounded-[12px] bg-white border border-[#dfe2e6] p-5 shadow-xl space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#d8dbe2] pb-3">
+            <div className="flex items-center justify-between border-b border-[#dfe2e6] pb-3">
               <div className="flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-[#4f46c8]" />
-                <h3 className="text-base font-bold text-[#17181d]">
+                <Smartphone className="w-4 h-4 text-[#8a5a00]" />
+                <h3 className="text-base font-bold text-[#212529]">
                   Install CivicCare Haldia (Offline PWA)
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                className="text-[#5e606b] hover:text-[#17181d] cursor-pointer"
+                className="text-[#4f5560] hover:text-[#212529] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {isIOS ? (
-              <p className="text-xs text-[#5e606b] leading-relaxed">
+              <p className="text-xs text-[#4f5560] leading-relaxed">
                 Tap the <strong>Share</strong> button in Safari&apos;s toolbar
                 and select <strong>&quot;Add to Home Screen&quot;</strong> to
                 launch CivicCare Haldia in full-screen offline mode across all 8
                 Haldia wards.
               </p>
             ) : (
-              <p className="text-xs text-[#5e606b] leading-relaxed">
+              <p className="text-xs text-[#4f5560] leading-relaxed">
                 To install CivicCare Haldia with offline Service Worker caching,
                 open this app in a standalone browser tab and click the{' '}
                 <strong>Install</strong> icon in the address bar (or open your
@@ -175,8 +175,8 @@ export const PWAInstallButton: React.FC = () => {
               </p>
             )}
 
-            <div className="p-3 rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2] text-[11px] text-[#5e606b] space-y-1">
-              <div className="font-semibold text-[#17181d]">
+            <div className="p-3 rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6] text-[11px] text-[#4f5560] space-y-1">
+              <div className="font-semibold text-[#212529]">
                 Offline Capabilities Enabled by Service Worker (/sw.js):
               </div>
               <div>
@@ -193,7 +193,7 @@ export const PWAInstallButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                className="h-9 px-4 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-xs font-semibold cursor-pointer"
+                className="h-9 px-4 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-xs font-semibold cursor-pointer"
               >
                 Got it
               </button>
@@ -341,7 +341,7 @@ export const OfflineConnectivityBanner: React.FC<
   };
 
   return (
-    <div className="bg-white border-b border-[#d8dbe2] px-3 sm:px-6 py-2">
+    <div className="bg-white border-b border-[#dfe2e6] px-3 sm:px-6 py-2">
       <div className="max-w-[1320px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
         {/* Left: Service Worker & Network Connectivity Status */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -369,8 +369,8 @@ export const OfflineConnectivityBanner: React.FC<
             )}
           </div>
 
-          <div className="hidden md:inline-flex items-center gap-1.5 text-[#5e606b] font-mono text-[11px]">
-            <HardDrive className="w-3.5 h-3.5 text-[#4f46c8]" />
+          <div className="hidden md:inline-flex items-center gap-1.5 text-[#4f5560] font-mono text-[11px]">
+            <HardDrive className="w-3.5 h-3.5 text-[#8a5a00]" />
             <span>
               SW Cache: {swStats.staticCachedCount} static assets
               {swStats.tileCachedCount > 0
@@ -383,7 +383,7 @@ export const OfflineConnectivityBanner: React.FC<
             <button
               type="button"
               onClick={() => setDrawerOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#e8e8fb] border border-[#c9c8f1] text-[#4f46c8] font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#fff4d1] border border-[#f5d778] text-[#8a5a00] font-semibold cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>
@@ -402,7 +402,7 @@ export const OfflineConnectivityBanner: React.FC<
             className={`h-7 px-2.5 rounded-[6px] border text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               simulatedOffline
                 ? 'bg-[#92400e] text-white border-[#92400e] hover:bg-[#78350f]'
-                : 'bg-[#f7f8fb] text-[#17181d] border-[#d8dbe2] hover:bg-[#eef0f6]'
+                : 'bg-[#f7f8fb] text-[#212529] border-[#dfe2e6] hover:bg-[#eef0f6]'
             }`}
           >
             {simulatedOffline ? (
@@ -423,7 +423,7 @@ export const OfflineConnectivityBanner: React.FC<
               type="button"
               disabled={syncingNow}
               onClick={handleManualSync}
-              className="h-7 px-2.5 rounded-[6px] bg-[#4f46c8] hover:bg-[#4338b5] disabled:opacity-50 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-7 px-2.5 rounded-[6px] bg-[#ffc93c] hover:bg-[#f2b400] disabled:opacity-50 text-[#212529] text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw
                 className={`w-3 h-3 ${syncingNow ? 'animate-spin' : ''}`}
@@ -439,9 +439,9 @@ export const OfflineConnectivityBanner: React.FC<
           <button
             type="button"
             onClick={() => setDrawerOpen((prev) => !prev)}
-            className="h-7 px-2.5 rounded-[6px] border border-[#d8dbe2] bg-white hover:bg-[#f7f8fb] text-[#5e606b] hover:text-[#17181d] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="h-7 px-2.5 rounded-[6px] border border-[#dfe2e6] bg-white hover:bg-[#f7f8fb] text-[#4f5560] hover:text-[#212529] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
-            <CloudUpload className="w-3.5 h-3.5 text-[#4f46c8]" />
+            <CloudUpload className="w-3.5 h-3.5 text-[#8a5a00]" />
             <span>Offline Queue ({queuedReports.length})</span>
             {drawerOpen ? (
               <ChevronUp className="w-3 h-3" />
@@ -454,15 +454,15 @@ export const OfflineConnectivityBanner: React.FC<
 
       {/* Transient Sync Status Notice */}
       {syncBannerMessage && (
-        <div className="max-w-[1320px] mx-auto mt-2 px-3 py-2 rounded-[8px] bg-[#e8e8fb]/70 border border-[#c9c8f1] text-xs text-[#17181d] flex items-center justify-between gap-3">
+        <div className="max-w-[1320px] mx-auto mt-2 px-3 py-2 rounded-[8px] bg-[#fff4d1]/70 border border-[#f5d778] text-xs text-[#212529] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#4f46c8] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#8a5a00] shrink-0" />
             <span>{syncBannerMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setSyncBannerMessage(null)}
-            className="text-[#5e606b] hover:text-[#17181d] cursor-pointer"
+            className="text-[#4f5560] hover:text-[#212529] cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -471,17 +471,17 @@ export const OfflineConnectivityBanner: React.FC<
 
       {/* Expandable Service Worker & Offline Issue Queue Manager */}
       {drawerOpen && (
-        <div className="max-w-[1320px] mx-auto mt-2.5 p-4 rounded-[10px] bg-[#f7f8fb] border border-[#d8dbe2] space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d8dbe2] pb-2.5">
+        <div className="max-w-[1320px] mx-auto mt-2.5 p-4 rounded-[10px] bg-[#f7f8fb] border border-[#dfe2e6] space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#dfe2e6] pb-2.5">
             <div>
-              <h3 className="text-xs font-bold text-[#17181d] flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-[#4f46c8]" />
+              <h3 className="text-xs font-bold text-[#212529] flex items-center gap-2">
+                <HardDrive className="w-4 h-4 text-[#8a5a00]" />
                 <span>
                   Haldia Offline Service Worker Cache &amp; Queued Issue Reports
                   (IndexedDB Store-and-Forward)
                 </span>
               </h3>
-              <p className="text-[11px] text-[#5e606b] mt-0.5">
+              <p className="text-[11px] text-[#4f5560] mt-0.5">
                 When connectivity drops in Haldia port, industrial, or rural
                 wards, reports are triaged locally and queued in IndexedDB until
                 network returns.
@@ -492,7 +492,7 @@ export const OfflineConnectivityBanner: React.FC<
               <button
                 type="button"
                 onClick={handleQueueSampleOfflineReport}
-                className="h-7 px-2.5 rounded-[6px] border border-[#c9c8f1] bg-white hover:bg-[#e8e8fb] text-[#4f46c8] text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-7 px-2.5 rounded-[6px] border border-[#f5d778] bg-white hover:bg-[#fff4d1] text-[#8a5a00] text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <CloudUpload className="w-3 h-3" />
                 <span>+ Queue Demo Offline Report</span>
@@ -502,7 +502,7 @@ export const OfflineConnectivityBanner: React.FC<
                 <button
                   type="button"
                   onClick={clearSyncedReports}
-                  className="h-7 px-2.5 rounded-[6px] border border-[#d8dbe2] bg-white hover:bg-[#fdeceb] text-[#5e606b] hover:text-[#c7342e] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="h-7 px-2.5 rounded-[6px] border border-[#dfe2e6] bg-white hover:bg-[#fdeceb] text-[#4f5560] hover:text-[#c7342e] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Trash2 className="w-3 h-3" />
                   <span>Clear Synced History</span>
@@ -512,7 +512,7 @@ export const OfflineConnectivityBanner: React.FC<
           </div>
 
           {queuedReports.length === 0 ? (
-            <div className="py-4 text-center text-xs text-[#5e606b]">
+            <div className="py-4 text-center text-xs text-[#4f5560]">
               No offline reports currently in queue. Toggle{' '}
               <strong>&quot;Simulate Offline Mode&quot;</strong> above and
               submit any report (or click{' '}
@@ -524,17 +524,17 @@ export const OfflineConnectivityBanner: React.FC<
               {queuedReports.map((item) => (
                 <div
                   key={item.queueId}
-                  className="p-3 rounded-[8px] bg-white border border-[#d8dbe2] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
+                  className="p-3 rounded-[8px] bg-white border border-[#dfe2e6] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
                 >
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-bold text-[#4f46c8]">
+                      <span className="font-mono font-bold text-[#8a5a00]">
                         {item.queueId}
                       </span>
-                      <span className="font-semibold text-[#17181d] truncate">
+                      <span className="font-semibold text-[#212529] truncate">
                         {item.title}
                       </span>
-                      <span className="px-2 py-0.5 rounded-[4px] bg-[#f4f5f8] border border-[#d8dbe2] text-[10px] font-semibold text-[#5e606b]">
+                      <span className="px-2 py-0.5 rounded-[4px] bg-[#f4f5f8] border border-[#dfe2e6] text-[10px] font-semibold text-[#4f5560]">
                         {item.predictedCategory}
                       </span>
                       {item.urgencyHits > 0 && (
@@ -543,7 +543,7 @@ export const OfflineConnectivityBanner: React.FC<
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-[#5e606b] truncate">
+                    <div className="text-[11px] text-[#4f5560] truncate">
                       {item.location} · Queued{' '}
                       {new Date(item.createdAt).toLocaleTimeString([], {
                         hour: '2-digit',
@@ -567,7 +567,7 @@ export const OfflineConnectivityBanner: React.FC<
                       </span>
                     )}
                     {item.syncStatus === 'syncing' && (
-                      <span className="px-2.5 py-1 rounded-[6px] bg-[#e8e8fb] text-[#4f46c8] font-semibold text-[11px] inline-flex items-center gap-1">
+                      <span className="px-2.5 py-1 rounded-[6px] bg-[#fff4d1] text-[#8a5a00] font-semibold text-[11px] inline-flex items-center gap-1">
                         <RefreshCw className="w-3 h-3 animate-spin" />
                         <span>Syncing...</span>
                       </span>
@@ -593,7 +593,7 @@ export const OfflineConnectivityBanner: React.FC<
                       type="button"
                       onClick={() => removeQueuedReport(item.queueId)}
                       title="Remove from queue"
-                      className="p-1.5 rounded-[6px] text-[#858793] hover:text-[#c7342e] hover:bg-[#fdeceb] cursor-pointer"
+                      className="p-1.5 rounded-[6px] text-[#6b7078] hover:text-[#c7342e] hover:bg-[#fdeceb] cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

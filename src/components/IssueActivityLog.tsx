@@ -130,11 +130,11 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
       {/* Header Bar with Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <History className="w-4 h-4 text-[#4f46c8] shrink-0" />
-          <h3 className={`${compact ? 'text-xs' : 'text-base'} font-bold text-[#17181d]`}>
+          <History className="w-4 h-4 text-[#8a5a00] shrink-0" />
+          <h3 className={`${compact ? 'text-xs' : 'text-base'} font-bold text-[#212529]`}>
             Activity Log &amp; Status Audit Trail
           </h3>
-          <span className="text-xs font-mono tabular-nums text-[#858793]">
+          <span className="text-xs font-mono tabular-nums text-[#6b7078]">
             ({eventsWithMetadata.length} {eventsWithMetadata.length === 1 ? 'entry' : 'entries'})
           </span>
         </div>
@@ -143,17 +143,17 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
           <button
             type="button"
             onClick={() => setSortDesc((prev) => !prev)}
-            className="h-7 px-2.5 rounded-[6px] border border-[#d8dbe2] bg-[#f7f8fb] hover:bg-white text-[11px] font-medium text-[#17181d] inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="h-7 px-2.5 rounded-[6px] border border-[#dfe2e6] bg-[#f7f8fb] hover:bg-white text-[11px] font-medium text-[#212529] inline-flex items-center gap-1 cursor-pointer transition-colors"
             title="Toggle chronological sort order"
           >
-            <ArrowUpDown className="w-3 h-3 text-[#5e606b]" />
+            <ArrowUpDown className="w-3 h-3 text-[#4f5560]" />
             <span>{sortDesc ? 'Newest First' : 'Oldest First'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopyAuditTrail}
-            className="h-7 px-2.5 rounded-[6px] border border-[#d8dbe2] bg-[#f7f8fb] hover:bg-white text-[11px] font-medium text-[#17181d] inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="h-7 px-2.5 rounded-[6px] border border-[#dfe2e6] bg-[#f7f8fb] hover:bg-white text-[11px] font-medium text-[#212529] inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             {copiedLog ? (
               <>
@@ -162,7 +162,7 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
               </>
             ) : (
               <>
-                <Copy className="w-3 h-3 text-[#5e606b]" />
+                <Copy className="w-3 h-3 text-[#4f5560]" />
                 <span>Copy Audit Log</span>
               </>
             )}
@@ -171,9 +171,9 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
       </div>
 
       {/* 3-Stage Status Lifecycle Stepper: Reported -> In Progress -> Resolved */}
-      <div className="bg-[#f7f8fb] border border-[#d8dbe2] rounded-[10px] p-3.5 space-y-3">
-        <div className="flex items-center justify-between text-[11px] text-[#5e606b]">
-          <span className="font-semibold text-[#17181d]">
+      <div className="bg-[#f7f8fb] border border-[#dfe2e6] rounded-[10px] p-3.5 space-y-3">
+        <div className="flex items-center justify-between text-[11px] text-[#4f5560]">
+          <span className="font-semibold text-[#212529]">
             Lifecycle Chain: Reported &rarr; In Progress &rarr; Resolved
           </span>
           {resolvedTimestamp ? (
@@ -193,9 +193,9 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {/* Stage 1: Reported */}
-          <div className="p-2.5 rounded-[8px] bg-white border border-[#c9c8f1] space-y-1">
+          <div className="p-2.5 rounded-[8px] bg-white border border-[#f5d778] space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-[#4f46c8] inline-flex items-center gap-1">
+              <span className="text-[11px] font-bold text-[#8a5a00] inline-flex items-center gap-1">
                 <AlertTriangle className="w-3 h-3" />
                 <span>1. Reported</span>
               </span>
@@ -203,10 +203,10 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
                 Logged
               </span>
             </div>
-            <div className="text-[11px] font-mono tabular-nums text-[#17181d] font-medium">
+            <div className="text-[11px] font-mono tabular-nums text-[#212529] font-medium">
               {new Date(reportedTimestamp).toLocaleString()}
             </div>
-            <div className="text-[10px] text-[#858793]">
+            <div className="text-[10px] text-[#6b7078]">
               {formatRelativeTimeAgo(reportedTimestamp)}
             </div>
           </div>
@@ -216,7 +216,7 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
             className={`p-2.5 rounded-[8px] border space-y-1 ${
               inProgressTimestamp || currentStatus === 'In Progress' || currentStatus === 'Resolved'
                 ? 'bg-white border-[#344da6]/40'
-                : 'bg-[#f4f5f8]/70 border-[#d8dbe2] opacity-75'
+                : 'bg-[#f4f5f8]/70 border-[#dfe2e6] opacity-75'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -224,18 +224,18 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
                 <Clock className="w-3 h-3" />
                 <span>2. In Progress</span>
               </span>
-              <span className="text-[10px] font-mono text-[#5e606b]">
+              <span className="text-[10px] font-mono text-[#4f5560]">
                 {inProgressTimestamp
                   ? `+${formatDurationBetween(reportedTimestamp, inProgressTimestamp)}`
                   : 'Pending'}
               </span>
             </div>
-            <div className="text-[11px] font-mono tabular-nums text-[#17181d] font-medium">
+            <div className="text-[11px] font-mono tabular-nums text-[#212529] font-medium">
               {inProgressTimestamp
                 ? new Date(inProgressTimestamp).toLocaleString()
                 : 'Awaiting crew dispatch'}
             </div>
-            <div className="text-[10px] text-[#858793]">
+            <div className="text-[10px] text-[#6b7078]">
               {inProgressTimestamp
                 ? formatRelativeTimeAgo(inProgressTimestamp)
                 : 'Next allowed transition'}
@@ -247,7 +247,7 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
             className={`p-2.5 rounded-[8px] border space-y-1 ${
               resolvedTimestamp || currentStatus === 'Resolved'
                 ? 'bg-white border-[#25985a]/50'
-                : 'bg-[#f4f5f8]/70 border-[#d8dbe2] opacity-75'
+                : 'bg-[#f4f5f8]/70 border-[#dfe2e6] opacity-75'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -255,7 +255,7 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
                 <CheckCircle2 className="w-3 h-3" />
                 <span>3. Resolved</span>
               </span>
-              <span className="text-[10px] font-mono text-[#5e606b]">
+              <span className="text-[10px] font-mono text-[#4f5560]">
                 {resolvedTimestamp
                   ? `+${formatDurationBetween(
                       inProgressTimestamp || reportedTimestamp,
@@ -264,12 +264,12 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
                   : 'Pending'}
               </span>
             </div>
-            <div className="text-[11px] font-mono tabular-nums text-[#17181d] font-medium">
+            <div className="text-[11px] font-mono tabular-nums text-[#212529] font-medium">
               {resolvedTimestamp
                 ? new Date(resolvedTimestamp).toLocaleString()
                 : 'Awaiting final verification'}
             </div>
-            <div className="text-[10px] text-[#858793]">
+            <div className="text-[10px] text-[#6b7078]">
               {resolvedTimestamp
                 ? formatRelativeTimeAgo(resolvedTimestamp)
                 : 'Terminal state'}
@@ -279,7 +279,7 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
       </div>
 
       {/* Detailed Timestamped Activity Log Entries */}
-      <ol className="relative border-l-2 border-[#c9c8f1] ml-3 space-y-4">
+      <ol className="relative border-l-2 border-[#f5d778] ml-3 space-y-4">
         {displayedEvents.map((ev) => {
           const isResolved = ev.to === 'Resolved';
           const isInProgress = ev.to === 'In Progress';
@@ -287,60 +287,60 @@ export const IssueActivityLog: React.FC<IssueActivityLogProps> = ({
             ? 'bg-[#25985a]'
             : isInProgress
             ? 'bg-[#344da6]'
-            : 'bg-[#4f46c8]';
+            : 'bg-[#ffc93c]';
 
           return (
             <li key={`${ev.stepNumber}-${ev.at}`} className="ml-5">
               <span
                 className={`absolute -left-[9px] w-4 h-4 rounded-full border-2 border-white ${dotColor}`}
               />
-              <div className="bg-white border border-[#d8dbe2] rounded-[10px] p-3.5 space-y-2 shadow-2xs">
+              <div className="bg-white border border-[#dfe2e6] rounded-[10px] p-3.5 space-y-2 shadow-2xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#f4f5f8] pb-2">
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#17181d]">
-                    <span className="font-mono text-[11px] text-[#4f46c8]">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#212529]">
+                    <span className="font-mono text-[11px] text-[#8a5a00]">
                       #{String(ev.stepNumber).padStart(2, '0')}
                     </span>
                     <span aria-hidden="true">·</span>
                     {ev.from ? (
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="text-[#5e606b]">{formatStageLabel(ev.from)}</span>
-                        <ArrowRight className="w-3 h-3 text-[#858793]" />
+                        <span className="text-[#4f5560]">{formatStageLabel(ev.from)}</span>
+                        <ArrowRight className="w-3 h-3 text-[#6b7078]" />
                         <span
                           className={
                             isResolved
                               ? 'text-[#25985a] font-bold'
                               : isInProgress
                               ? 'text-[#344da6] font-bold'
-                              : 'text-[#4f46c8] font-bold'
+                              : 'text-[#8a5a00] font-bold'
                           }
                         >
                           {formatStageLabel(ev.to)}
                         </span>
                       </span>
                     ) : (
-                      <span className="text-[#4f46c8] font-bold">
+                      <span className="text-[#8a5a00] font-bold">
                         Reported ({ev.to})
                       </span>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono tabular-nums text-[#5e606b]">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono tabular-nums text-[#4f5560]">
                     <time dateTime={ev.at} title={ev.at}>
                       {new Date(ev.at).toLocaleString()}
                     </time>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#858793]">{formatRelativeTimeAgo(ev.at)}</span>
+                    <span className="text-[#6b7078]">{formatRelativeTimeAgo(ev.at)}</span>
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#17181d] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#212529] leading-relaxed">
                   {ev.note}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#858793]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#6b7078]">
                   <span className="inline-flex items-center gap-1">
                     {ev.from === null ? (
-                      <UserCheck className="w-3 h-3 text-[#4f46c8]" />
+                      <UserCheck className="w-3 h-3 text-[#8a5a00]" />
                     ) : (
                       <ShieldCheck className="w-3 h-3 text-[#25985a]" />
                     )}

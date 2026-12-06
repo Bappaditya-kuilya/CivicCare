@@ -15,10 +15,12 @@
   --color-text-on-dark: #f7f7fb;
 
   /* Brand */
-  --color-primary: #4f46c8;
-  --color-primary-hover: #4338b5;
-  --color-primary-soft: #e8e8fb;
-  --color-primary-border: #c9c8f1;
+  --color-primary: #ffc93c;
+  --color-primary-hover: #f2b400;
+  --color-primary-soft: #fff4d1;
+  --color-primary-border: #f5d778;
+  --color-hero: #2b3038;
+  --color-hero-headline: #f9d27c;
 
   /* Status */
   --color-success: #25985a;
@@ -52,7 +54,7 @@
   --space-10: 40px;
 
   /* Typography */
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: Lato, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 

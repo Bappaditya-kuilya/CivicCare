@@ -140,7 +140,7 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
     issues.forEach((issue) => {
       if (issue.lat === null || issue.lng === null) return;
 
-      let fillColor = '#4f46c8';
+      let fillColor = '#ffc93c';
       if (issue.status === 'Resolved') {
         fillColor = '#25985a';
       } else if (issue.band === 'High') {
@@ -164,13 +164,13 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
       const tooltipContent = document.createElement('div');
       tooltipContent.className = 'text-xs font-sans max-w-[230px]';
       const titleLine = document.createElement('div');
-      titleLine.className = 'font-semibold text-[#17181d]';
+      titleLine.className = 'font-semibold text-[#212529]';
       titleLine.textContent = `#${issue.id} · ${issue.title}`;
       const locLine = document.createElement('div');
-      locLine.className = 'text-[11px] text-[#4f46c8] mt-0.5';
+      locLine.className = 'text-[11px] text-[#8a5a00] mt-0.5';
       locLine.textContent = `${issue.location} (${issue.lat.toFixed(5)}, ${issue.lng.toFixed(5)})`;
       const metaLine = document.createElement('div');
-      metaLine.className = 'text-[#5e606b] mt-0.5';
+      metaLine.className = 'text-[#4f5560] mt-0.5';
       metaLine.textContent = `${issue.category} · ${issue.status} · Score ${issue.priority} (${issue.band})`;
       tooltipContent.appendChild(titleLine);
       tooltipContent.appendChild(locLine);
@@ -274,7 +274,7 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
             type="button"
             onClick={handleLocateOfficerGps}
             disabled={locatingUser}
-            className="h-8 px-3 rounded-[6px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="h-8 px-3 rounded-[6px] bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             {locatingUser ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -294,9 +294,9 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
                 'Haldia Control Room GPS (Durgachak)'
               );
             }}
-            className="h-8 px-2.5 rounded-[6px] border border-[#d8dbe2] bg-white hover:bg-[#f7f8fb] text-xs font-medium text-[#17181d] inline-flex items-center gap-1 cursor-pointer"
+            className="h-8 px-2.5 rounded-[6px] border border-[#dfe2e6] bg-white hover:bg-[#f7f8fb] text-xs font-medium text-[#212529] inline-flex items-center gap-1 cursor-pointer"
           >
-            <MapPin className="w-3 h-3 text-[#4f46c8]" />
+            <MapPin className="w-3 h-3 text-[#8a5a00]" />
             <span>Haldia Patrol GPS</span>
           </button>
 
@@ -306,24 +306,24 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
               const map = mapInstanceRef.current;
               if (map) map.flyTo([22.048, 88.088], 12, { animate: true, duration: 0.7 });
             }}
-            className="h-8 px-2.5 rounded-[6px] border border-[#d8dbe2] bg-white hover:bg-[#f7f8fb] text-xs font-medium text-[#17181d] cursor-pointer"
+            className="h-8 px-2.5 rounded-[6px] border border-[#dfe2e6] bg-white hover:bg-[#f7f8fb] text-xs font-medium text-[#212529] cursor-pointer"
           >
             Reset Haldia View
           </button>
 
           {userGpsStatus && (
-            <span className="text-[11px] font-mono text-[#4f46c8] truncate max-w-[340px]">
+            <span className="text-[11px] font-mono text-[#8a5a00] truncate max-w-[340px]">
               {userGpsStatus}
             </span>
           )}
         </div>
 
-        <div className="inline-flex items-center rounded-[6px] border border-[#d8dbe2] bg-[#f7f8fb] p-0.5">
+        <div className="inline-flex items-center rounded-[6px] border border-[#dfe2e6] bg-[#f7f8fb] p-0.5">
           <button
             type="button"
             onClick={() => setMapStyle('street')}
             className={`h-7 px-2.5 rounded-[5px] text-xs font-semibold cursor-pointer ${
-              mapStyle === 'street' ? 'bg-white text-[#17181d] shadow-xs' : 'text-[#5e606b]'
+              mapStyle === 'street' ? 'bg-white text-[#212529] shadow-xs' : 'text-[#4f5560]'
             }`}
           >
             Street Map (HD)
@@ -332,7 +332,7 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
             type="button"
             onClick={() => setMapStyle('esri_street')}
             className={`h-7 px-2.5 rounded-[5px] text-xs font-semibold cursor-pointer ${
-              mapStyle === 'esri_street' ? 'bg-white text-[#17181d] shadow-xs' : 'text-[#5e606b]'
+              mapStyle === 'esri_street' ? 'bg-white text-[#212529] shadow-xs' : 'text-[#4f5560]'
             }`}
           >
             Topo Street
@@ -341,7 +341,7 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
             type="button"
             onClick={() => setMapStyle('satellite')}
             className={`h-7 px-2.5 rounded-[5px] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
-              mapStyle === 'satellite' ? 'bg-white text-[#17181d] shadow-xs' : 'text-[#5e606b]'
+              mapStyle === 'satellite' ? 'bg-white text-[#212529] shadow-xs' : 'text-[#4f5560]'
             }`}
           >
             <Layers className="w-3 h-3" />
@@ -350,10 +350,10 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
         </div>
       </div>
 
-      <div className="relative w-full h-[380px] rounded-[12px] overflow-hidden border border-[#d8dbe2] bg-[#f7f8fb]">
+      <div className="relative w-full h-[380px] rounded-[12px] overflow-hidden border border-[#dfe2e6] bg-[#f7f8fb]">
         <div ref={mapContainerRef} className="w-full h-full z-0" />
-        <div className="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur-xs border border-[#d8dbe2] rounded-[8px] px-3 py-2 text-xs text-[#17181d] shadow-xs flex flex-wrap items-center gap-3">
-          <span className="font-semibold text-[#17181d]">Real-Time Dispatch Map:</span>
+        <div className="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur-xs border border-[#dfe2e6] rounded-[8px] px-3 py-2 text-xs text-[#212529] shadow-xs flex flex-wrap items-center gap-3">
+          <span className="font-semibold text-[#212529]">Real-Time Dispatch Map:</span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#a33e3e] inline-block" />
             <span>High Priority</span>
@@ -363,7 +363,7 @@ export const HaldiaIssueMap: React.FC<HaldiaIssueMapProps> = ({
             <span>Medium</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#4f46c8] inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ffc93c] inline-block" />
             <span>Low / Open</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -498,8 +498,8 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
     // Outer pulse ring
     L.circleMarker([lat, lng], {
       radius: 18,
-      fillColor: '#4f46c8',
-      color: '#4f46c8',
+      fillColor: '#ffc93c',
+      color: '#ffc93c',
       weight: 1.5,
       opacity: 0.5,
       fillOpacity: 0.18,
@@ -516,7 +516,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
     }).addTo(pinLayer);
 
     const label = document.createElement('div');
-    label.className = 'text-xs font-sans font-semibold text-[#17181d]';
+    label.className = 'text-xs font-sans font-semibold text-[#212529]';
     label.textContent = `Real Location Pin: ${lat.toFixed(5)}° N, ${lng.toFixed(5)}° E`;
     mainPin.bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -10] });
 
@@ -632,7 +632,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
             type="button"
             onClick={handleUseMyRealTimeGps}
             disabled={gpsLoading}
-            className="h-9 px-3.5 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+            className="h-9 px-3.5 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
           >
             {gpsLoading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -648,7 +648,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
             className={`h-9 px-3 rounded-[8px] border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               liveTracking
                 ? 'border-[#25985a] bg-[#d8f3e3] text-[#25985a]'
-                : 'border-[#d8dbe2] bg-white hover:bg-[#f7f8fb] text-[#17181d]'
+                : 'border-[#dfe2e6] bg-white hover:bg-[#f7f8fb] text-[#212529]'
             }`}
           >
             <Navigation className="w-3.5 h-3.5" />
@@ -657,12 +657,12 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
         </div>
 
         {/* Street vs Topo vs Real Satellite Toggle */}
-        <div className="inline-flex items-center rounded-[8px] border border-[#d8dbe2] bg-[#f7f8fb] p-0.5">
+        <div className="inline-flex items-center rounded-[8px] border border-[#dfe2e6] bg-[#f7f8fb] p-0.5">
           <button
             type="button"
             onClick={() => setMapStyle('street')}
             className={`h-7 px-2.5 rounded-[6px] text-xs font-semibold cursor-pointer ${
-              mapStyle === 'street' ? 'bg-white text-[#17181d] shadow-xs' : 'text-[#5e606b]'
+              mapStyle === 'street' ? 'bg-white text-[#212529] shadow-xs' : 'text-[#4f5560]'
             }`}
           >
             Street Map (HD)
@@ -671,7 +671,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
             type="button"
             onClick={() => setMapStyle('esri_street')}
             className={`h-7 px-2.5 rounded-[6px] text-xs font-semibold cursor-pointer ${
-              mapStyle === 'esri_street' ? 'bg-white text-[#17181d] shadow-xs' : 'text-[#5e606b]'
+              mapStyle === 'esri_street' ? 'bg-white text-[#212529] shadow-xs' : 'text-[#4f5560]'
             }`}
           >
             Topo Street
@@ -680,7 +680,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
             type="button"
             onClick={() => setMapStyle('satellite')}
             className={`h-7 px-2.5 rounded-[6px] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
-              mapStyle === 'satellite' ? 'bg-white text-[#17181d] shadow-xs' : 'text-[#5e606b]'
+              mapStyle === 'satellite' ? 'bg-white text-[#212529] shadow-xs' : 'text-[#4f5560]'
             }`}
           >
             <Layers className="w-3 h-3" />
@@ -693,7 +693,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
       <div className="space-y-1.5">
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
-            <Search className="w-3.5 h-3.5 text-[#858793] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#6b7078] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -705,21 +705,21 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
                 }
               }}
               placeholder="Search any real street, town, or landmark (e.g., Durgachak Haldia, Park Street Kolkata)..."
-              className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#d8dbe2] bg-white text-xs text-[#17181d] placeholder:text-[#858793] focus:outline-none focus:ring-2 focus:ring-[#4f46c8]"
+              className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#dfe2e6] bg-white text-xs text-[#212529] placeholder:text-[#6b7078] focus:outline-none focus:ring-2 focus:ring-[#ffc93c]"
             />
           </div>
           <button
             type="button"
             onClick={handleSearchRealPlace}
             disabled={searchingPlaces}
-            className="h-9 px-3.5 rounded-[8px] border border-[#d8dbe2] bg-[#f7f8fb] hover:bg-[#e8e8fb]/60 hover:border-[#4f46c8] text-xs font-semibold text-[#17181d] shrink-0 cursor-pointer"
+            className="h-9 px-3.5 rounded-[8px] border border-[#dfe2e6] bg-[#f7f8fb] hover:bg-[#fff4d1]/60 hover:border-[#ffc93c] text-xs font-semibold text-[#212529] shrink-0 cursor-pointer"
           >
             {searchingPlaces ? 'Searching...' : 'Find Real Address'}
           </button>
         </div>
 
         {searchResults.length > 0 && (
-          <div className="bg-white border border-[#d8dbe2] rounded-[8px] p-1.5 space-y-1 max-h-36 overflow-y-auto shadow-xs">
+          <div className="bg-white border border-[#dfe2e6] rounded-[8px] p-1.5 space-y-1 max-h-36 overflow-y-auto shadow-xs">
             {searchResults.map((place, idx) => (
               <button
                 key={`${place.lat}-${place.lng}-${idx}`}
@@ -736,10 +736,10 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
                   );
                   setSearchResults([]);
                 }}
-                className="w-full text-left px-2.5 py-1.5 rounded-[6px] hover:bg-[#e8e8fb]/60 text-xs text-[#17181d] flex items-center justify-between gap-2 cursor-pointer"
+                className="w-full text-left px-2.5 py-1.5 rounded-[6px] hover:bg-[#fff4d1]/60 text-xs text-[#212529] flex items-center justify-between gap-2 cursor-pointer"
               >
                 <span className="truncate">{place.displayName}</span>
-                <span className="text-[10px] font-mono text-[#4f46c8] shrink-0">
+                <span className="text-[10px] font-mono text-[#8a5a00] shrink-0">
                   {place.lat.toFixed(4)}, {place.lng.toFixed(4)}
                 </span>
               </button>
@@ -750,7 +750,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
 
       {/* Quick Haldia Ward Jump Buttons */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[11px] font-semibold text-[#5e606b] mr-1">
+        <span className="text-[11px] font-semibold text-[#4f5560] mr-1">
           Haldia Wards:
         </span>
         {HALDIA_WARD_ZONES.slice(0, 6).map((zone) => (
@@ -764,7 +764,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
               }
               resolveAndEmitLocation(zone.lat, zone.lng);
             }}
-            className="px-2 py-1 rounded-[6px] border border-[#d8dbe2] bg-[#f7f8fb] hover:border-[#4f46c8] hover:bg-[#e8e8fb]/60 text-[11px] font-medium text-[#17181d] transition-colors cursor-pointer"
+            className="px-2 py-1 rounded-[6px] border border-[#dfe2e6] bg-[#f7f8fb] hover:border-[#ffc93c] hover:bg-[#fff4d1]/60 text-[11px] font-medium text-[#212529] transition-colors cursor-pointer"
           >
             {zone.name}
           </button>
@@ -772,9 +772,9 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
       </div>
 
       {/* Interactive Map Canvas */}
-      <div className="relative w-full h-[270px] rounded-[10px] overflow-hidden border border-[#d8dbe2] bg-[#f7f8fb]">
+      <div className="relative w-full h-[270px] rounded-[10px] overflow-hidden border border-[#dfe2e6] bg-[#f7f8fb]">
         <div ref={containerRef} className="w-full h-full z-0 cursor-crosshair" />
-        <div className="absolute bottom-2.5 left-2.5 right-2.5 z-[400] bg-white/95 backdrop-blur-xs border border-[#d8dbe2] rounded-[6px] px-2.5 py-1.5 text-[11px] text-[#17181d] font-medium shadow-xs flex flex-wrap items-center justify-between gap-2">
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 z-[400] bg-white/95 backdrop-blur-xs border border-[#dfe2e6] rounded-[6px] px-2.5 py-1.5 text-[11px] text-[#212529] font-medium shadow-xs flex flex-wrap items-center justify-between gap-2">
           <span>
             {reverseGeocoding
               ? 'Resolving real street address...'
@@ -785,7 +785,7 @@ export const HaldiaLocationPickerMap: React.FC<HaldiaLocationPickerMapProps> = (
             href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="text-[#4f46c8] font-semibold hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-[#8a5a00] font-semibold hover:underline inline-flex items-center gap-1 shrink-0"
           >
             <span>Verify on Google Maps</span>
             <ExternalLink className="w-3 h-3" />
@@ -896,10 +896,10 @@ export const HaldiaSingleIssueMap: React.FC<HaldiaSingleIssueMapProps> = ({
     const tip = document.createElement('div');
     tip.className = 'text-xs font-sans max-w-[200px]';
     const line1 = document.createElement('div');
-    line1.className = 'font-bold text-[#17181d]';
+    line1.className = 'font-bold text-[#212529]';
     line1.textContent = `#${id} · ${category} (${status})`;
     const line2 = document.createElement('div');
-    line2.className = 'text-[11px] text-[#5e606b] truncate';
+    line2.className = 'text-[11px] text-[#4f5560] truncate';
     line2.textContent = location;
     tip.appendChild(line1);
     tip.appendChild(line2);
@@ -913,19 +913,19 @@ export const HaldiaSingleIssueMap: React.FC<HaldiaSingleIssueMapProps> = ({
 
   return (
     <div
-      className={`relative w-full ${heightClass} rounded-[10px] overflow-hidden border border-[#d8dbe2] bg-[#f7f8fb]`}
+      className={`relative w-full ${heightClass} rounded-[10px] overflow-hidden border border-[#dfe2e6] bg-[#f7f8fb]`}
     >
       <div ref={containerRef} className="w-full h-full z-0" />
       <div className="absolute top-2 right-2 z-[400] flex items-center gap-1">
         <button
           type="button"
           onClick={() => setMapStyle(mapStyle === 'street' ? 'satellite' : 'street')}
-          className="bg-white/95 hover:bg-white border border-[#d8dbe2] rounded-[6px] px-2 py-1 text-[11px] font-semibold text-[#17181d] shadow-xs cursor-pointer"
+          className="bg-white/95 hover:bg-white border border-[#dfe2e6] rounded-[6px] px-2 py-1 text-[11px] font-semibold text-[#212529] shadow-xs cursor-pointer"
         >
           {mapStyle === 'street' ? 'Satellite View' : 'Street View'}
         </button>
       </div>
-      <div className="absolute bottom-2 left-2 right-2 z-[400] bg-white/95 backdrop-blur-xs border border-[#d8dbe2] rounded-[6px] px-2.5 py-1 text-[11px] font-mono tabular-nums text-[#17181d] flex items-center justify-between gap-2">
+      <div className="absolute bottom-2 left-2 right-2 z-[400] bg-white/95 backdrop-blur-xs border border-[#dfe2e6] rounded-[6px] px-2.5 py-1 text-[11px] font-mono tabular-nums text-[#212529] flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1 truncate">
           <MapPin className="w-3 h-3 text-[#a33e3e] shrink-0" />
           <span>
@@ -936,7 +936,7 @@ export const HaldiaSingleIssueMap: React.FC<HaldiaSingleIssueMapProps> = ({
           href={`https://www.google.com/maps/search/?api=1&query=${safeLat},${safeLng}`}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="font-sans font-semibold text-[#4f46c8] hover:underline inline-flex items-center gap-1 shrink-0"
+          className="font-sans font-semibold text-[#8a5a00] hover:underline inline-flex items-center gap-1 shrink-0"
         >
           <span>Google Maps</span>
           <ExternalLink className="w-3 h-3" />

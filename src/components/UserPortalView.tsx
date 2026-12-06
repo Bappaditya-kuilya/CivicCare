@@ -107,15 +107,15 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
   return (
     <div className="space-y-5 sm:space-y-6">
       {/* Citizen User Panel Header */}
-      <div className="bg-white border border-[#d8dbe2] rounded-[14px] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white border border-[#dfe2e6] rounded-[14px] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="text-xs font-semibold text-[#4f46c8]">
+          <div className="text-xs font-semibold text-[#8a5a00]">
             CivicCare Resident Portal · Haldia Municipality
           </div>
-          <h1 className="text-[22px] sm:text-[28px] lg:text-[30px] font-bold tracking-tight text-[#17181d] leading-tight">
+          <h1 className="text-[22px] sm:text-[28px] lg:text-[30px] font-bold tracking-tight text-[#212529] leading-tight">
             Citizen Dashboard &amp; Community Hub
           </h1>
-          <p className="text-xs sm:text-sm text-[#5e606b] max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#4f5560] max-w-2xl">
             Browse real-time civic issues reported across Haldia wards with real field photographs, follow repairs in your neighbourhood, or ask the CivicCare AI Assistant to draft a report.
           </p>
         </div>
@@ -124,16 +124,16 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
           <button
             type="button"
             onClick={onOpenAiChat}
-            className="h-10 px-3.5 sm:px-4 rounded-[8px] border border-[#d8dbe2] bg-[#171925] hover:bg-[#222431] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            className="h-10 px-3.5 sm:px-4 rounded-[8px] border border-[#dfe2e6] bg-[#171925] hover:bg-[#222431] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
-            <Bot className="w-4 h-4 text-[#c9c8f1] shrink-0" />
+            <Bot className="w-4 h-4 text-[#f5d778] shrink-0" />
             <span>Ask CivicCare AI</span>
           </button>
 
           <button
             type="button"
             onClick={onNavigateReport}
-            className="h-10 px-3.5 sm:px-4 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-xs font-semibold shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            className="h-10 px-3.5 sm:px-4 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-xs font-semibold shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
             <FilePlus2 className="w-4 h-4 shrink-0" />
             <span>Report New Issue</span>
@@ -143,58 +143,58 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
 
       {/* Citizen Ward Summary Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-3.5 sm:p-4">
-          <div className="text-xs font-medium text-[#5e606b]">Community Reports</div>
-          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#17181d] mt-1">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-3.5 sm:p-4">
+          <div className="text-xs font-medium text-[#4f5560]">Community Reports</div>
+          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#212529] mt-1">
             {stats ? stats.total : '28'}
           </div>
-          <div className="text-[11px] text-[#858793] mt-1">
+          <div className="text-[11px] text-[#6b7078] mt-1">
             Across 8 Haldia municipal wards
           </div>
         </div>
 
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-3.5 sm:p-4">
-          <div className="text-xs font-medium text-[#5e606b]">Active Repairs</div>
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-3.5 sm:p-4">
+          <div className="text-xs font-medium text-[#4f5560]">Active Repairs</div>
           <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#344da6] mt-1">
             {stats ? stats.by_status['In Progress'] : '7'}
           </div>
-          <div className="text-[11px] text-[#858793] mt-1">
+          <div className="text-[11px] text-[#6b7078] mt-1">
             Engineering crews on site
           </div>
         </div>
 
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-3.5 sm:p-4">
-          <div className="text-xs font-medium text-[#5e606b]">Resolved Hazards</div>
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-3.5 sm:p-4">
+          <div className="text-xs font-medium text-[#4f5560]">Resolved Hazards</div>
           <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#25985a] mt-1">
             {stats ? stats.by_status.Resolved : '5'}
           </div>
-          <div className="text-[11px] text-[#858793] mt-1">
+          <div className="text-[11px] text-[#6b7078] mt-1">
             Verified closed with notes
           </div>
         </div>
 
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-3.5 sm:p-4">
-          <div className="text-xs font-medium text-[#5e606b]">My Followed Issues</div>
-          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#4f46c8] mt-1">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-3.5 sm:p-4">
+          <div className="text-xs font-medium text-[#4f5560]">My Followed Issues</div>
+          <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#8a5a00] mt-1">
             {combinedPersonalIds.length}
           </div>
-          <div className="text-[11px] text-[#858793] mt-1">
+          <div className="text-[11px] text-[#6b7078] mt-1">
             Saved in your Citizen Portal
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs + Filters Bar */}
-      <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-3.5 sm:p-4 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d8dbe2] pb-3">
-          <div className="flex flex-wrap items-center rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2] p-1 gap-1">
+      <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-3.5 sm:p-4 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#dfe2e6] pb-3">
+          <div className="flex flex-wrap items-center rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6] p-1 gap-1">
             <button
               type="button"
               onClick={() => setActiveTab('community')}
               className={`h-8 px-3 rounded-[6px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                 activeTab === 'community'
-                  ? 'bg-white text-[#17181d] shadow-xs'
-                  : 'text-[#5e606b] hover:text-[#17181d]'
+                  ? 'bg-white text-[#212529] shadow-xs'
+                  : 'text-[#4f5560] hover:text-[#212529]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -206,8 +206,8 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
               onClick={() => setActiveTab('my_issues')}
               className={`h-8 px-3 rounded-[6px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                 activeTab === 'my_issues'
-                  ? 'bg-white text-[#17181d] shadow-xs'
-                  : 'text-[#5e606b] hover:text-[#17181d]'
+                  ? 'bg-white text-[#212529] shadow-xs'
+                  : 'text-[#4f5560] hover:text-[#212529]'
               }`}
             >
               <BookmarkCheck className="w-3.5 h-3.5" />
@@ -219,8 +219,8 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
               onClick={() => setActiveTab('map')}
               className={`h-8 px-3 rounded-[6px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                 activeTab === 'map'
-                  ? 'bg-white text-[#17181d] shadow-xs'
-                  : 'text-[#5e606b] hover:text-[#17181d]'
+                  ? 'bg-white text-[#212529] shadow-xs'
+                  : 'text-[#4f5560] hover:text-[#212529]'
               }`}
             >
               <MapIcon className="w-3.5 h-3.5" />
@@ -231,7 +231,7 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
           <button
             type="button"
             onClick={loadCommunityData}
-            className="h-8 px-3 rounded-[6px] border border-[#d8dbe2] bg-white hover:bg-[#f7f8fb] text-xs font-medium text-[#17181d] inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+            className="h-8 px-3 rounded-[6px] border border-[#dfe2e6] bg-white hover:bg-[#f7f8fb] text-xs font-medium text-[#212529] inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Feed</span>
@@ -249,8 +249,8 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
                   onClick={() => setCategoryFilter(cat)}
                   className={`h-8 px-3 rounded-[6px] text-xs font-semibold transition-colors cursor-pointer ${
                     categoryFilter === cat
-                      ? 'bg-[#4f46c8] text-white'
-                      : 'bg-[#f7f8fb] border border-[#d8dbe2] text-[#5e606b] hover:text-[#17181d]'
+                      ? 'bg-[#ffc93c] text-[#212529]'
+                      : 'bg-[#f7f8fb] border border-[#dfe2e6] text-[#4f5560] hover:text-[#212529]'
                   }`}
                 >
                   {cat}
@@ -264,7 +264,7 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by issue status"
-              className="h-9 px-3 rounded-[8px] border border-[#d8dbe2] bg-white text-xs font-medium text-[#17181d]"
+              className="h-9 px-3 rounded-[8px] border border-[#dfe2e6] bg-white text-xs font-medium text-[#212529]"
             >
               <option value="All">All Statuses</option>
               <option value="Open">Open</option>
@@ -273,13 +273,13 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
             </select>
 
             <div className="relative flex-1 sm:w-64">
-              <Search className="w-3.5 h-3.5 text-[#858793] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#6b7078] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search ward, street, or #ID..."
-                className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#d8dbe2] bg-white text-xs text-[#17181d] placeholder:text-[#858793] focus:outline-none focus:ring-2 focus:ring-[#4f46c8]"
+                className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#dfe2e6] bg-white text-xs text-[#212529] placeholder:text-[#6b7078] focus:outline-none focus:ring-2 focus:ring-[#ffc93c]"
               />
             </div>
           </div>
@@ -288,13 +288,13 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
 
       {/* Tab Content */}
       {activeTab === 'map' ? (
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-4 sm:p-5 space-y-3">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#17181d]">
+              <h2 className="text-base font-bold text-[#212529]">
                 Real-Time Haldia Community Hazard Map
               </h2>
-              <p className="text-xs text-[#5e606b]">
+              <p className="text-xs text-[#4f5560]">
                 Click any marker on the map to inspect the public issue status, real photograph, and timeline.
               </p>
             </div>
@@ -306,13 +306,13 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
           />
         </div>
       ) : filteredIssues.length === 0 ? (
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-8 text-center space-y-3">
-          <div className="text-base font-semibold text-[#17181d]">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-8 text-center space-y-3">
+          <div className="text-base font-semibold text-[#212529]">
             {activeTab === 'my_issues'
               ? 'You have not followed or submitted any issues matching these filters yet'
               : 'No civic reports match your current filters'}
           </div>
-          <p className="text-xs text-[#5e606b] max-w-md mx-auto">
+          <p className="text-xs text-[#4f5560] max-w-md mx-auto">
             {activeTab === 'my_issues'
               ? 'Bookmark any report from the Community Feed or submit a new issue to track its live repair progress here.'
               : 'Try clearing the category or search filter to browse all Haldia ward reports.'}
@@ -326,7 +326,7 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
                 setStatusFilter('All');
                 setSearchQuery('');
               }}
-              className="h-9 px-4 rounded-[8px] border border-[#d8dbe2] bg-white hover:bg-[#f7f8fb] text-xs font-semibold text-[#4f46c8] cursor-pointer"
+              className="h-9 px-4 rounded-[8px] border border-[#dfe2e6] bg-white hover:bg-[#f7f8fb] text-xs font-semibold text-[#8a5a00] cursor-pointer"
             >
               Show All Community Issues
             </button>
@@ -348,11 +348,11 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
             return (
               <article
                 key={issue.id}
-                className="bg-white border border-[#d8dbe2] rounded-[12px] overflow-hidden flex flex-col justify-between hover:border-[#4f46c8] transition-colors shadow-2xs"
+                className="bg-white border border-[#dfe2e6] rounded-[12px] overflow-hidden flex flex-col justify-between hover:border-[#ffc93c] transition-colors shadow-2xs"
               >
                 <div>
                   {/* Unique Issue Real Photograph Header */}
-                  <div className="relative h-48 bg-[#171925] border-b border-[#d8dbe2]">
+                  <div className="relative h-48 bg-[#171925] border-b border-[#dfe2e6]">
                     <CivicRealImage
                       category={issue.category}
                       photoUrl={issue.photo_url}
@@ -366,8 +366,8 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
                       title={isFollowed ? 'Following in My Issues' : 'Follow this issue'}
                       className={`absolute top-3 right-3 h-7 px-2.5 rounded-[6px] border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                         isFollowed
-                          ? 'bg-[#4f46c8] text-white border-[#4f46c8]'
-                          : 'bg-white/95 text-[#17181d] border-[#d8dbe2] hover:bg-white'
+                          ? 'bg-[#ffc93c] text-[#212529] border-[#ffc93c]'
+                          : 'bg-white/95 text-[#212529] border-[#dfe2e6] hover:bg-white'
                       }`}
                     >
                       {isFollowed ? (
@@ -387,13 +387,13 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
                   {/* Clean Card Body */}
                   <div className="p-4 space-y-2">
                     {/* Unboxed Metadata Line */}
-                    <div className="flex items-center justify-between text-xs text-[#5e606b]">
+                    <div className="flex items-center justify-between text-xs text-[#4f5560]">
                       <div className="flex items-center gap-1.5 font-medium">
-                        <span className="font-mono font-bold text-[#17181d]">
+                        <span className="font-mono font-bold text-[#212529]">
                           #{issue.id}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#4f46c8] font-semibold">
+                        <span className="text-[#8a5a00] font-semibold">
                           {issue.category}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -417,21 +417,21 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
                         )}
                       </div>
 
-                      <span className="text-[11px] font-mono text-[#858793]">
+                      <span className="text-[11px] font-mono text-[#6b7078]">
                         {new Date(issue.created_at).toLocaleDateString()}
                       </span>
                     </div>
 
-                    <h3 className="text-[15px] font-bold text-[#17181d] leading-snug line-clamp-2">
+                    <h3 className="text-[15px] font-bold text-[#212529] leading-snug line-clamp-2">
                       {issue.title}
                     </h3>
 
-                    <p className="text-xs text-[#5e606b] leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#4f5560] leading-relaxed line-clamp-2">
                       {issue.description}
                     </p>
 
-                    <div className="flex items-center gap-1.5 text-xs text-[#5e606b] pt-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#4f46c8] shrink-0" />
+                    <div className="flex items-center gap-1.5 text-xs text-[#4f5560] pt-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#8a5a00] shrink-0" />
                       <span className="truncate">{issue.location}</span>
                     </div>
                   </div>
@@ -439,14 +439,14 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
 
                 {/* Progress Bar & Action Footer */}
                 <div className="px-4 pb-4 pt-3 space-y-3 border-t border-[#f4f5f8]">
-                  <div className="w-full h-1.5 rounded-full bg-[#e8e8fb] overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-[#fff4d1] overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${
                         issue.status === 'Resolved'
                           ? 'bg-[#25985a]'
                           : issue.status === 'In Progress'
                           ? 'bg-[#344da6]'
-                          : 'bg-[#4f46c8]'
+                          : 'bg-[#ffc93c]'
                       }`}
                       style={{ width: `${stepProgress}%` }}
                     />
@@ -455,7 +455,7 @@ export const UserPortalView: React.FC<UserPortalViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateTrackId(issue.id)}
-                    className="w-full h-9 px-3 rounded-[8px] border border-[#d8dbe2] bg-[#f7f8fb] hover:bg-[#e8e8fb]/60 hover:border-[#4f46c8] text-xs font-semibold text-[#17181d] hover:text-[#4f46c8] inline-flex items-center justify-between transition-colors cursor-pointer"
+                    className="w-full h-9 px-3 rounded-[8px] border border-[#dfe2e6] bg-[#f7f8fb] hover:bg-[#fff4d1]/60 hover:border-[#ffc93c] text-xs font-semibold text-[#212529] hover:text-[#8a5a00] inline-flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <span>View Real Photo, Map &amp; Audit Log</span>
                     <ArrowRight className="w-3.5 h-3.5" />

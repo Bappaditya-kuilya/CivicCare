@@ -64,7 +64,7 @@ export const AuthorityShieldIllustration: React.FC<{ className?: string }> = ({ 
 
     <rect x="34" y="124" width="196" height="36" rx="6" fill="#FFFFFF" stroke="#D8DBE2" strokeWidth="1.5" />
     <rect x="46" y="136" width="28" height="12" rx="3" fill="#D8F3E3" />
-    <rect x="82" y="138" width="72" height="8" rx="4" fill="#858793" />
+    <rect x="82" y="138" width="72" height="8" rx="4" fill="#6b7078" />
     <circle cx="210" cy="142" r="6" fill="#25985A" />
 
     {/* Verification Shield */}

@@ -433,10 +433,10 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[#17181d] leading-tight">
+          <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[#212529] leading-tight">
             Report a Civic Issue
           </h1>
-          <p className="text-sm sm:text-[15px] text-[#5e606b] mt-1">
+          <p className="text-sm sm:text-[15px] text-[#4f5560] mt-1">
             Point to your real-time GPS location on the map, attach a real photograph, and submit in under 60 seconds.
           </p>
         </div>
@@ -444,21 +444,21 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="h-10 px-3.5 rounded-[8px] border border-[#d8dbe2] bg-white text-[#17181d] hover:bg-[#f7f8fb] text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="h-10 px-3.5 rounded-[8px] border border-[#dfe2e6] bg-white text-[#212529] hover:bg-[#f7f8fb] text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4 text-[#5e606b]" />
+            <RotateCcw className="w-4 h-4 text-[#4f5560]" />
             <span>Reset Form</span>
           </button>
         </div>
       </div>
 
       {/* Quick Test Presets Bar */}
-      <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-4">
+      <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-          <span className="text-xs font-semibold text-[#5e606b]">
+          <span className="text-xs font-semibold text-[#4f5560]">
             Quick Demo Scenarios (Click to autofill report, real GPS coordinates &amp; real photograph):
           </span>
-          <span className="text-xs text-[#858793]">
+          <span className="text-xs text-[#6b7078]">
             Supports English, Romanised Bengali &amp; Hindi keywords
           </span>
         </div>
@@ -468,12 +468,12 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
               key={preset.label}
               type="button"
               onClick={() => applyPreset(preset)}
-              className="text-left p-2.5 rounded-[8px] border border-[#d8dbe2] bg-[#f7f8fb] hover:border-[#4f46c8] hover:bg-[#e8e8fb]/50 transition-colors cursor-pointer group"
+              className="text-left p-2.5 rounded-[8px] border border-[#dfe2e6] bg-[#f7f8fb] hover:border-[#ffc93c] hover:bg-[#fff4d1]/50 transition-colors cursor-pointer group"
             >
-              <div className="text-xs font-semibold text-[#17181d] group-hover:text-[#4f46c8] truncate">
+              <div className="text-xs font-semibold text-[#212529] group-hover:text-[#8a5a00] truncate">
                 {preset.label}
               </div>
-              <div className="text-[11px] text-[#5e606b] truncate mt-0.5">
+              <div className="text-[11px] text-[#4f5560] truncate mt-0.5">
                 {preset.location}
               </div>
             </button>
@@ -499,22 +499,22 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
           )}
 
           {/* Section 01: Summary & Description */}
-          <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 sm:p-6 space-y-4">
-            <div className="border-b border-[#d8dbe2] pb-3">
-              <h2 className="text-[17px] font-semibold text-[#17181d]">
+          <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 sm:p-6 space-y-4">
+            <div className="border-b border-[#dfe2e6] pb-3">
+              <h2 className="text-[17px] font-semibold text-[#212529]">
                 01. Issue Summary &amp; Description
               </h2>
-              <p className="text-xs text-[#5e606b] mt-0.5">
+              <p className="text-xs text-[#4f5560] mt-0.5">
                 Describe what is broken and any immediate danger (e.g., live wire, open manhole, burst main).
               </p>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="issue-title" className="block text-sm font-medium text-[#17181d]">
+                <label htmlFor="issue-title" className="block text-sm font-medium text-[#212529]">
                   Issue Title <span className="text-[#a33e3e]">*</span>
                 </label>
-                <span className="text-xs font-mono tabular-nums text-[#858793]">
+                <span className="text-xs font-mono tabular-nums text-[#6b7078]">
                   {title.trim().length}/120 chars (min 5)
                 </span>
               </div>
@@ -524,8 +524,8 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Live wire sparking near Bhabanipur school gate"
-                className={`w-full h-11 px-3.5 rounded-[8px] border text-sm bg-white text-[#17181d] placeholder:text-[#858793] focus:outline-none focus:ring-2 focus:ring-[#4f46c8] ${
-                  fieldErrors.title ? 'border-[#a33e3e]' : 'border-[#d8dbe2]'
+                className={`w-full h-11 px-3.5 rounded-[8px] border text-sm bg-white text-[#212529] placeholder:text-[#6b7078] focus:outline-none focus:ring-2 focus:ring-[#ffc93c] ${
+                  fieldErrors.title ? 'border-[#a33e3e]' : 'border-[#dfe2e6]'
                 }`}
               />
               {fieldErrors.title && (
@@ -535,10 +535,10 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="issue-description" className="block text-sm font-medium text-[#17181d]">
+                <label htmlFor="issue-description" className="block text-sm font-medium text-[#212529]">
                   Detailed Description <span className="text-[#a33e3e]">*</span>
                 </label>
-                <span className="text-xs font-mono tabular-nums text-[#858793]">
+                <span className="text-xs font-mono tabular-nums text-[#6b7078]">
                   {description.trim().length}/2000 chars (min 10)
                 </span>
               </div>
@@ -548,8 +548,8 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Provide clear details so the ward officer can dispatch the right crew (10–2,000 characters)..."
-                className={`w-full p-3.5 rounded-[8px] border text-sm bg-white text-[#17181d] placeholder:text-[#858793] focus:outline-none focus:ring-2 focus:ring-[#4f46c8] ${
-                  fieldErrors.description ? 'border-[#a33e3e]' : 'border-[#d8dbe2]'
+                className={`w-full p-3.5 rounded-[8px] border text-sm bg-white text-[#212529] placeholder:text-[#6b7078] focus:outline-none focus:ring-2 focus:ring-[#ffc93c] ${
+                  fieldErrors.description ? 'border-[#a33e3e]' : 'border-[#dfe2e6]'
                 }`}
               />
               {fieldErrors.description && (
@@ -559,18 +559,18 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
           </div>
 
           {/* Section 02: Real-Time GPS Map Pin & Real Street Address */}
-          <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 sm:p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d8dbe2] pb-3">
+          <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#dfe2e6] pb-3">
               <div>
-                <h2 className="text-[17px] font-semibold text-[#17181d] flex items-center gap-2">
-                  <Crosshair className="w-4 h-4 text-[#4f46c8]" />
+                <h2 className="text-[17px] font-semibold text-[#212529] flex items-center gap-2">
+                  <Crosshair className="w-4 h-4 text-[#8a5a00]" />
                   <span>02. Real-Time GPS Location &amp; Street Address</span>
                 </h2>
-                <p className="text-xs text-[#5e606b] mt-0.5">
+                <p className="text-xs text-[#4f5560] mt-0.5">
                   Use your live browser GPS, search any real address, or click anywhere on the map to point to the exact real location.
                 </p>
               </div>
-              <span className="text-xs font-mono tabular-nums text-[#4f46c8] font-semibold">
+              <span className="text-xs font-mono tabular-nums text-[#8a5a00] font-semibold">
                 {numericLat.toFixed(5)}° N, {numericLng.toFixed(5)}° E
               </span>
             </div>
@@ -584,10 +584,10 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="issue-location" className="block text-sm font-medium text-[#17181d]">
+                <label htmlFor="issue-location" className="block text-sm font-medium text-[#212529]">
                   Real Street Address / Landmark <span className="text-[#a33e3e]">*</span>
                 </label>
-                <span className="text-xs font-mono tabular-nums text-[#858793]">
+                <span className="text-xs font-mono tabular-nums text-[#6b7078]">
                   {location.trim().length}/200 chars
                 </span>
               </div>
@@ -597,8 +597,8 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g., Durgachak Sector B Market, Ward 11, Haldia"
-                className={`w-full h-11 px-3.5 rounded-[8px] border text-sm bg-white text-[#17181d] placeholder:text-[#858793] focus:outline-none focus:ring-2 focus:ring-[#4f46c8] ${
-                  fieldErrors.location ? 'border-[#a33e3e]' : 'border-[#d8dbe2]'
+                className={`w-full h-11 px-3.5 rounded-[8px] border text-sm bg-white text-[#212529] placeholder:text-[#6b7078] focus:outline-none focus:ring-2 focus:ring-[#ffc93c] ${
+                  fieldErrors.location ? 'border-[#a33e3e]' : 'border-[#dfe2e6]'
                 }`}
               />
               {fieldErrors.location && (
@@ -608,7 +608,7 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="issue-lat" className="block text-xs font-medium text-[#5e606b] mb-1">
+                <label htmlFor="issue-lat" className="block text-xs font-medium text-[#4f5560] mb-1">
                   Latitude (Real GPS)
                 </label>
                 <input
@@ -617,12 +617,12 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                   step="any"
                   value={lat}
                   onChange={(e) => setLat(e.target.value)}
-                  className="w-full h-9 px-3 rounded-[8px] border border-[#d8dbe2] text-xs font-mono tabular-nums bg-[#f7f8fb]"
+                  className="w-full h-9 px-3 rounded-[8px] border border-[#dfe2e6] text-xs font-mono tabular-nums bg-[#f7f8fb]"
                 />
                 {fieldErrors.lat && <p className="text-xs text-[#a33e3e] mt-1">{fieldErrors.lat}</p>}
               </div>
               <div>
-                <label htmlFor="issue-lng" className="block text-xs font-medium text-[#5e606b] mb-1">
+                <label htmlFor="issue-lng" className="block text-xs font-medium text-[#4f5560] mb-1">
                   Longitude (Real GPS)
                 </label>
                 <input
@@ -631,7 +631,7 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                   step="any"
                   value={lng}
                   onChange={(e) => setLng(e.target.value)}
-                  className="w-full h-9 px-3 rounded-[8px] border border-[#d8dbe2] text-xs font-mono tabular-nums bg-[#f7f8fb]"
+                  className="w-full h-9 px-3 rounded-[8px] border border-[#dfe2e6] text-xs font-mono tabular-nums bg-[#f7f8fb]"
                 />
                 {fieldErrors.lng && <p className="text-xs text-[#a33e3e] mt-1">{fieldErrors.lng}</p>}
               </div>
@@ -639,14 +639,14 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
           </div>
 
           {/* Section 03: Real Issue Photograph Upload & Selection */}
-          <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 sm:p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d8dbe2] pb-3">
+          <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#dfe2e6] pb-3">
               <div>
-                <h2 className="text-[17px] font-semibold text-[#17181d] flex items-center gap-2">
-                  <Camera className="w-4 h-4 text-[#4f46c8]" />
+                <h2 className="text-[17px] font-semibold text-[#212529] flex items-center gap-2">
+                  <Camera className="w-4 h-4 text-[#8a5a00]" />
                   <span>03. Real Issue Photograph Evidence</span>
                 </h2>
-                <p className="text-xs text-[#5e606b] mt-0.5">
+                <p className="text-xs text-[#4f5560] mt-0.5">
                   Upload a real photo from your device/camera, select a real civic infrastructure photograph below, or paste a photo URL.
                 </p>
               </div>
@@ -663,7 +663,7 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                   type="button"
                   disabled={uploadingPhoto}
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-9 px-3.5 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  className="h-9 px-3.5 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>{uploadingPhoto ? 'Uploading...' : 'Upload / Capture Real Photo'}</span>
@@ -672,7 +672,7 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
             </div>
 
             {uploadStatusMsg && (
-              <div className="text-xs font-medium text-[#4f46c8] bg-[#e8e8fb]/60 border border-[#c9c8f1] rounded-[8px] px-3 py-2">
+              <div className="text-xs font-medium text-[#8a5a00] bg-[#fff4d1]/60 border border-[#f5d778] rounded-[8px] px-3 py-2">
                 {uploadStatusMsg}
               </div>
             )}
@@ -688,20 +688,20 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                     onClick={() => handleSelectRealPresetPhoto(asset.photoUrl)}
                     className={`text-left rounded-[8px] border p-1.5 transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-[#4f46c8] bg-[#e8e8fb]/60 ring-2 ring-[#4f46c8]/30'
-                        : 'border-[#d8dbe2] bg-[#f7f8fb] hover:border-[#c7cad3]'
+                        ? 'border-[#ffc93c] bg-[#fff4d1]/60 ring-2 ring-[#ffc93c]/30'
+                        : 'border-[#dfe2e6] bg-[#f7f8fb] hover:border-[#c7cad3]'
                     }`}
                   >
                     <CivicRealImage
                       category={asset.category}
                       photoUrl={asset.photoUrl}
                       alt={asset.label}
-                      className="w-full h-16 object-cover rounded-[5px] border border-[#d8dbe2] bg-[#171925]"
+                      className="w-full h-16 object-cover rounded-[5px] border border-[#dfe2e6] bg-[#171925]"
                     />
-                    <div className="text-[11px] font-semibold text-[#17181d] mt-1.5 truncate">
+                    <div className="text-[11px] font-semibold text-[#212529] mt-1.5 truncate">
                       {asset.category}
                     </div>
-                    <div className="text-[10px] text-[#5e606b] truncate">
+                    <div className="text-[10px] text-[#4f5560] truncate">
                       {asset.label}
                     </div>
                   </button>
@@ -710,7 +710,7 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
             </div>
 
             <div>
-              <label htmlFor="issue-photo" className="block text-xs font-medium text-[#5e606b] mb-1">
+              <label htmlFor="issue-photo" className="block text-xs font-medium text-[#4f5560] mb-1">
                 Real Photograph URL (http/https)
               </label>
               <input
@@ -722,8 +722,8 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                   setPhotoUrl(e.target.value);
                 }}
                 placeholder="https://commons.wikimedia.org/wiki/Special:FilePath/Pothole.jpg?width=800"
-                className={`w-full h-10 px-3.5 rounded-[8px] border text-xs font-mono bg-white text-[#17181d] focus:outline-none focus:ring-2 focus:ring-[#4f46c8] ${
-                  fieldErrors.photo_url ? 'border-[#a33e3e]' : 'border-[#d8dbe2]'
+                className={`w-full h-10 px-3.5 rounded-[8px] border text-xs font-mono bg-white text-[#212529] focus:outline-none focus:ring-2 focus:ring-[#ffc93c] ${
+                  fieldErrors.photo_url ? 'border-[#a33e3e]' : 'border-[#dfe2e6]'
                 }`}
               />
               {fieldErrors.photo_url && (
@@ -744,8 +744,8 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
               />
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#d8dbe2]">
-              <span className="text-xs text-[#5e606b]">
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#dfe2e6]">
+              <span className="text-xs text-[#4f5560]">
                 {onlineMode
                   ? 'Cloud Firestore Synced · Real GPS Coordinates & Real Photograph attached'
                   : 'Offline Mode Active · Report will be saved to Service Worker Queue & auto-synced when online'}
@@ -753,7 +753,7 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-11 px-6 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] disabled:opacity-50 text-white font-semibold text-sm shadow-xs inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-11 px-6 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] disabled:opacity-50 text-[#212529] font-semibold text-sm shadow-xs inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>
@@ -773,16 +773,16 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
         {/* Right Column: Live Real Photograph Preview + Automated Triage Preview */}
         <div className="lg:col-span-5 space-y-5">
           {/* Active Real Photograph Preview Card */}
-          <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 space-y-3">
+          <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-[16px] font-semibold text-[#17181d]">
+              <h2 className="text-[16px] font-semibold text-[#212529]">
                 Attached Real Field Photograph
               </h2>
-              <span className="text-xs font-mono text-[#4f46c8] font-medium">
+              <span className="text-xs font-mono text-[#8a5a00] font-medium">
                 {numericLat.toFixed(5)}°N, {numericLng.toFixed(5)}°E
               </span>
             </div>
-            <div className="rounded-[10px] overflow-hidden border border-[#d8dbe2] bg-[#171925]">
+            <div className="rounded-[10px] overflow-hidden border border-[#dfe2e6] bg-[#171925]">
               <CivicRealImage
                 category={triagePreview?.category || 'Road'}
                 photoUrl={photoUrl}
@@ -790,24 +790,24 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                 className="w-full h-52 object-cover"
               />
             </div>
-            <p className="text-xs text-[#5e606b]">
+            <p className="text-xs text-[#4f5560]">
               {REAL_EVIDENCE_PHOTOS.find((a) => a.photoUrl === photoUrl)?.caption ||
                 'Real photographic field evidence attached to this report.'}
             </p>
           </div>
 
           {/* Live Automated Triage Preview Card */}
-          <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#d8dbe2] pb-3">
+          <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#dfe2e6] pb-3">
               <div>
-                <h2 className="text-[16px] font-semibold text-[#17181d]">
+                <h2 className="text-[16px] font-semibold text-[#212529]">
                   Automated Triage Preview
                 </h2>
-                <p className="text-xs text-[#5e606b]">
+                <p className="text-xs text-[#4f5560]">
                   Real-time keyword classification &amp; Firestore duplicate check
                 </p>
               </div>
-              <span className="text-xs font-mono tabular-nums text-[#4f46c8] font-medium">
+              <span className="text-xs font-mono tabular-nums text-[#8a5a00] font-medium">
                 R2 · R3 · R10
               </span>
             </div>
@@ -815,25 +815,25 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
             {triagePreview ? (
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2]">
-                    <div className="text-xs text-[#5e606b]">Detected Category</div>
-                    <div className="text-base font-bold text-[#17181d] mt-0.5">
+                  <div className="p-3 rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6]">
+                    <div className="text-xs text-[#4f5560]">Detected Category</div>
+                    <div className="text-base font-bold text-[#212529] mt-0.5">
                       {triagePreview.category}
                     </div>
-                    <div className="text-[11px] text-[#858793] font-mono tabular-nums mt-0.5">
+                    <div className="text-[11px] text-[#6b7078] font-mono tabular-nums mt-0.5">
                       Confidence: {Math.round(triagePreview.confidence * 100)}%
                     </div>
                   </div>
-                  <div className="p-3 rounded-[8px] bg-[#f7f8fb] border border-[#d8dbe2]">
-                    <div className="text-xs text-[#5e606b]">Urgency Signals</div>
+                  <div className="p-3 rounded-[8px] bg-[#f7f8fb] border border-[#dfe2e6]">
+                    <div className="text-xs text-[#4f5560]">Urgency Signals</div>
                     <div
                       className={`text-base font-bold font-mono tabular-nums mt-0.5 ${
-                        triagePreview.urgency_hits > 0 ? 'text-[#a33e3e]' : 'text-[#17181d]'
+                        triagePreview.urgency_hits > 0 ? 'text-[#a33e3e]' : 'text-[#212529]'
                       }`}
                     >
                       {triagePreview.urgency_hits} hit{triagePreview.urgency_hits === 1 ? '' : 's'}
                     </div>
-                    <div className="text-[11px] text-[#858793] mt-0.5 truncate">
+                    <div className="text-[11px] text-[#6b7078] mt-0.5 truncate">
                       {triagePreview.urgent_terms.length > 0
                         ? triagePreview.urgent_terms.join(', ')
                         : 'Standard queue'}
@@ -842,19 +842,19 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                 </div>
 
                 {triagePreview.matched_keywords.length > 0 && (
-                  <div className="text-xs text-[#5e606b]">
-                    <span className="font-semibold text-[#17181d]">Matched Terms: </span>
+                  <div className="text-xs text-[#4f5560]">
+                    <span className="font-semibold text-[#212529]">Matched Terms: </span>
                     <span>{triagePreview.matched_keywords.join(' · ')}</span>
                   </div>
                 )}
 
                 {/* R10 Duplicate Hint Callout */}
                 {triagePreview.duplicates.length > 0 && (
-                  <div className="p-3.5 rounded-[10px] border border-[#c9c8f1] bg-[#e8e8fb]/60 space-y-2">
+                  <div className="p-3.5 rounded-[10px] border border-[#f5d778] bg-[#fff4d1]/60 space-y-2">
                     <div className="flex items-start gap-2">
-                      <Info className="w-4 h-4 text-[#4f46c8] shrink-0 mt-0.5" />
-                      <div className="text-xs text-[#17181d]">
-                        <span className="font-semibold text-[#4f46c8]">
+                      <Info className="w-4 h-4 text-[#8a5a00] shrink-0 mt-0.5" />
+                      <div className="text-xs text-[#212529]">
+                        <span className="font-semibold text-[#8a5a00]">
                           Similar report exists (R10 Duplicate Hint):
                         </span>{' '}
                         We found {triagePreview.duplicates.length} active report
@@ -865,17 +865,17 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                       {triagePreview.duplicates.slice(0, 3).map((dup) => (
                         <div
                           key={dup.id}
-                          className="flex items-center justify-between gap-2 text-xs bg-white/90 border border-[#d8dbe2] rounded-[6px] px-2.5 py-1.5"
+                          className="flex items-center justify-between gap-2 text-xs bg-white/90 border border-[#dfe2e6] rounded-[6px] px-2.5 py-1.5"
                         >
                           <div className="truncate">
-                            <span className="font-mono font-semibold text-[#4f46c8]">#{dup.id}</span>
-                            <span className="mx-1.5 text-[#858793]">·</span>
-                            <span className="text-[#17181d]">{dup.title}</span>
+                            <span className="font-mono font-semibold text-[#8a5a00]">#{dup.id}</span>
+                            <span className="mx-1.5 text-[#6b7078]">·</span>
+                            <span className="text-[#212529]">{dup.title}</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => onNavigateIssue(dup.id)}
-                            className="text-[11px] font-semibold text-[#4f46c8] hover:underline shrink-0 cursor-pointer"
+                            className="text-[11px] font-semibold text-[#8a5a00] hover:underline shrink-0 cursor-pointer"
                           >
                             View #{dup.id}
                           </button>
@@ -886,19 +886,19 @@ export const ReportIssueView: React.FC<ReportIssueViewProps> = ({
                 )}
               </div>
             ) : (
-              <div className="text-xs text-[#5e606b] py-3">
+              <div className="text-xs text-[#4f5560] py-3">
                 Start typing a title and description (or select a quick demo scenario above) to preview automatic department routing and duplicate detection.
               </div>
             )}
           </div>
 
           {/* Flat Vector Illustration + Informational Callout */}
-          <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 space-y-4">
+          <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 space-y-4">
             <CivicReportIllustration className="w-full h-32" />
             <div className="flex items-start gap-3 pt-1">
-              <Info className="w-4 h-4 text-[#4f46c8] shrink-0 mt-0.5" />
-              <div className="text-xs text-[#5e606b] leading-relaxed">
-                <div className="font-semibold text-[#17181d] mb-0.5">
+              <Info className="w-4 h-4 text-[#8a5a00] shrink-0 mt-0.5" />
+              <div className="text-xs text-[#4f5560] leading-relaxed">
+                <div className="font-semibold text-[#212529] mb-0.5">
                   How Ward Triage Works
                 </div>
                 Every report is scored using urgency keywords, duplicate cluster volume within 14 days, and report age. Urgent hazards rise to the top of the ward officer&apos;s queue immediately.
@@ -987,7 +987,7 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
 
   return (
     <div className="max-w-2xl mx-auto py-4">
-      <div className="bg-white border border-[#d8dbe2] rounded-[16px] p-6 sm:p-8 space-y-6">
+      <div className="bg-white border border-[#dfe2e6] rounded-[16px] p-6 sm:p-8 space-y-6">
         <div className="flex items-start gap-4">
           <div
             className={`w-11 h-11 rounded-[10px] flex items-center justify-center shrink-0 ${
@@ -1003,12 +1003,12 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
             )}
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-[#17181d]">
+            <h1 className="text-2xl font-bold text-[#212529]">
               {isOfflinePending
                 ? 'Issue Queued Offline in Service Worker'
                 : 'Civic Issue Reported Successfully'}
             </h1>
-            <p className="text-sm text-[#5e606b] mt-1">
+            <p className="text-sm text-[#4f5560] mt-1">
               {isOfflinePending
                 ? 'Saved to your device IndexedDB & Service Worker queue for Haldia low-connectivity areas. It will automatically sync to Cloud Firestore as soon as network connectivity returns.'
                 : 'Saved to Cloud Firestore with your real-time GPS location pin and real photographic evidence. Keep your Issue ID below to check status updates.'}
@@ -1017,25 +1017,25 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
         </div>
 
         {/* Large Monospace ID Display */}
-        <div className="bg-[#f7f8fb] border border-[#d8dbe2] rounded-[12px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-[#f7f8fb] border border-[#dfe2e6] rounded-[12px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-medium text-[#5e606b]">
+            <div className="text-xs font-medium text-[#4f5560]">
               {isOfflinePending
                 ? 'Offline Queue Reference (Pending Sync)'
                 : 'Official Tracking ID'}
             </div>
-            <div className="text-3xl sm:text-4xl font-bold font-mono tabular-nums text-[#4f46c8] mt-1">
+            <div className="text-3xl sm:text-4xl font-bold font-mono tabular-nums text-[#8a5a00] mt-1">
               {displayId}
             </div>
-            <div className="text-xs text-[#5e606b] mt-1.5 flex items-center gap-2">
+            <div className="text-xs text-[#4f5560] mt-1.5 flex items-center gap-2">
               <span>
                 Auto-Routed Department:{' '}
-                <strong className="text-[#17181d]">{submission.category}</strong>
+                <strong className="text-[#212529]">{submission.category}</strong>
               </span>
               <span aria-hidden="true">·</span>
               <span>
                 Status:{' '}
-                <strong className="text-[#17181d]">
+                <strong className="text-[#212529]">
                   {isOfflinePending ? 'Queued Offline (Store & Forward)' : submission.status}
                 </strong>
               </span>
@@ -1045,7 +1045,7 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="h-10 px-4 rounded-[8px] border border-[#d8dbe2] bg-white hover:bg-[#f4f5f8] text-sm font-medium text-[#17181d] inline-flex items-center gap-2 shrink-0 cursor-pointer"
+            className="h-10 px-4 rounded-[8px] border border-[#dfe2e6] bg-white hover:bg-[#f4f5f8] text-sm font-medium text-[#212529] inline-flex items-center gap-2 shrink-0 cursor-pointer"
           >
             {copied ? (
               <>
@@ -1054,7 +1054,7 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
               </>
             ) : (
               <>
-                <Copy className="w-4 h-4 text-[#5e606b]" />
+                <Copy className="w-4 h-4 text-[#4f5560]" />
                 <span>Copy Reference</span>
               </>
             )}
@@ -1083,10 +1083,10 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
         )}
 
         {submission.similar_to && submission.similar_to.length > 0 && (
-          <div className="p-4 rounded-[10px] border border-[#c9c8f1] bg-[#e8e8fb]/60 text-xs text-[#17181d] flex items-start gap-3">
-            <Info className="w-4 h-4 text-[#4f46c8] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-[10px] border border-[#f5d778] bg-[#fff4d1]/60 text-xs text-[#212529] flex items-start gap-3">
+            <Info className="w-4 h-4 text-[#8a5a00] shrink-0 mt-0.5" />
             <div>
-              <span className="font-semibold text-[#4f46c8]">
+              <span className="font-semibold text-[#8a5a00]">
                 Cluster Priority Boosted (R3 / R10):
               </span>{' '}
               Your report matched {submission.similar_to.length} existing unresolved report
@@ -1096,11 +1096,11 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-[#d8dbe2]">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-[#dfe2e6]">
           <button
             type="button"
             onClick={onReportAnother}
-            className="h-11 px-4 rounded-[8px] border border-[#d8dbe2] bg-white hover:bg-[#f7f8fb] text-sm font-medium text-[#17181d] inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="h-11 px-4 rounded-[8px] border border-[#dfe2e6] bg-white hover:bg-[#f7f8fb] text-sm font-medium text-[#212529] inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Submit Another Issue</span>
           </button>
@@ -1109,7 +1109,7 @@ export const ReportSuccessView: React.FC<ReportSuccessViewProps> = ({
             <button
               type="button"
               onClick={() => onTrackIssue(syncedId)}
-              className="h-11 px-6 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-sm font-semibold shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="h-11 px-6 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-sm font-semibold shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>View Public Status &amp; Real Map (#{syncedId})</span>
               <ArrowRight className="w-4 h-4" />
@@ -1181,30 +1181,30 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[#17181d]">
+        <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[#212529]">
           Track Issue Status, Real Map Pin &amp; Timeline
         </h1>
-        <p className="text-sm sm:text-[15px] text-[#5e606b] mt-1">
+        <p className="text-sm sm:text-[15px] text-[#4f5560] mt-1">
           Enter your numeric Issue ID to inspect the real GPS map location, real issue photograph, and every ward officer note.
         </p>
       </div>
 
       {/* Lookup Search Bar */}
-      <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 space-y-4">
+      <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 space-y-4">
         <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3">
           <div className="flex-1">
             <label htmlFor="track-id-input" className="sr-only">
               Issue ID
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-[#858793] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#6b7078] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="track-id-input"
                 type="text"
                 value={inputId}
                 onChange={(e) => setInputId(e.target.value)}
                 placeholder="Enter Issue ID (e.g., 1, 4, 6, 17)"
-                className="w-full h-11 pl-10 pr-4 rounded-[8px] border border-[#d8dbe2] text-sm font-mono tabular-nums bg-white text-[#17181d] focus:outline-none focus:ring-2 focus:ring-[#4f46c8]"
+                className="w-full h-11 pl-10 pr-4 rounded-[8px] border border-[#dfe2e6] text-sm font-mono tabular-nums bg-white text-[#212529] focus:outline-none focus:ring-2 focus:ring-[#ffc93c]"
               />
             </div>
             {inputError && (
@@ -1214,14 +1214,14 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="h-11 px-6 rounded-[8px] bg-[#4f46c8] hover:bg-[#4338b5] text-white text-sm font-semibold shadow-xs inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            className="h-11 px-6 rounded-[8px] bg-[#ffc93c] hover:bg-[#f2b400] text-[#212529] text-sm font-semibold shadow-xs inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
             <span>{loading ? 'Looking up...' : 'Check Issue'}</span>
           </button>
         </form>
 
         {/* Quick Sample IDs */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[#5e606b]">
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[#4f5560]">
           <span>Sample Seeded IDs:</span>
           {[
             { id: 1, label: '#1 Burst Pipe (Open)' },
@@ -1239,8 +1239,8 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
               }}
               className={`px-2.5 py-1 rounded-[6px] border text-xs font-mono transition-colors cursor-pointer ${
                 issue?.id === sample.id
-                  ? 'border-[#4f46c8] bg-[#e8e8fb] text-[#4f46c8] font-semibold'
-                  : 'border-[#d8dbe2] bg-[#f7f8fb] text-[#17181d] hover:border-[#4f46c8]'
+                  ? 'border-[#ffc93c] bg-[#fff4d1] text-[#8a5a00] font-semibold'
+                  : 'border-[#dfe2e6] bg-[#f7f8fb] text-[#212529] hover:border-[#ffc93c]'
               }`}
             >
               {sample.label}
@@ -1251,31 +1251,31 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
 
       {/* Loading State */}
       {loading && (
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-8 text-center text-sm text-[#5e606b]">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-8 text-center text-sm text-[#4f5560]">
           Loading issue details, real GPS map pin, and audit timeline...
         </div>
       )}
 
       {/* Not Found State */}
       {!loading && notFoundError && (
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-8 text-center space-y-3">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-8 text-center space-y-3">
           <div className="w-10 h-10 rounded-full bg-[#fae4e4] text-[#a33e3e] flex items-center justify-center mx-auto">
             <AlertTriangle className="w-5 h-5" />
           </div>
-          <div className="text-base font-semibold text-[#17181d]">No Issue Found</div>
-          <p className="text-sm text-[#5e606b] max-w-md mx-auto">{notFoundError}</p>
+          <div className="text-base font-semibold text-[#212529]">No Issue Found</div>
+          <p className="text-sm text-[#4f5560] max-w-md mx-auto">{notFoundError}</p>
         </div>
       )}
 
       {/* Empty Introductory State */}
       {!loading && !notFoundError && !issue && (
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-6 sm:p-8 text-center space-y-4">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-6 sm:p-8 text-center space-y-4">
           <TrackLookupIllustration className="w-full max-w-sm mx-auto h-32" />
           <div className="space-y-1">
-            <h2 className="text-base font-semibold text-[#17181d]">
+            <h2 className="text-base font-semibold text-[#212529]">
               Transparent Public Accountability Trail
             </h2>
-            <p className="text-xs text-[#5e606b] max-w-lg mx-auto">
+            <p className="text-xs text-[#4f5560] max-w-lg mx-auto">
               Every status transition from Open to In Progress to Resolved requires a timestamped note from the ward authority. Internal priority scores and duplicate counts are kept private on public views (S8).
             </p>
           </div>
@@ -1284,21 +1284,21 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
 
       {/* Public Issue Detail, Real Map Pin, Real Photograph & Timeline Card */}
       {!loading && issue && (
-        <div className="bg-white border border-[#d8dbe2] rounded-[12px] p-5 sm:p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#d8dbe2] pb-4">
+        <div className="bg-white border border-[#dfe2e6] rounded-[12px] p-5 sm:p-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#dfe2e6] pb-4">
             <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5e606b]">
-                <span className="font-mono font-bold text-sm text-[#4f46c8]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#4f5560]">
+                <span className="font-mono font-bold text-sm text-[#8a5a00]">
                   Issue #{issue.id}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="font-semibold text-[#17181d]">{issue.category} Department</span>
+                <span className="font-semibold text-[#212529]">{issue.category} Department</span>
                 <span aria-hidden="true">·</span>
                 <span>Reported {new Date(issue.created_at).toLocaleString()}</span>
               </div>
-              <h2 className="text-xl font-bold text-[#17181d]">{issue.title}</h2>
-              <div className="flex items-center gap-1.5 text-xs text-[#5e606b]">
-                <MapPin className="w-3.5 h-3.5 text-[#4f46c8] shrink-0" />
+              <h2 className="text-xl font-bold text-[#212529]">{issue.title}</h2>
+              <div className="flex items-center gap-1.5 text-xs text-[#4f5560]">
+                <MapPin className="w-3.5 h-3.5 text-[#8a5a00] shrink-0" />
                 <span>{issue.location}</span>
               </div>
             </div>
@@ -1326,8 +1326,8 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold text-[#5e606b]">Reported Description</h3>
-            <p className="text-sm text-[#17181d] leading-relaxed whitespace-pre-line">
+            <h3 className="text-xs font-semibold text-[#4f5560]">Reported Description</h3>
+            <p className="text-sm text-[#212529] leading-relaxed whitespace-pre-line">
               {issue.description}
             </p>
           </div>
@@ -1335,10 +1335,10 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
           {/* Side-by-Side Real Field Photograph + Real-Time Issue Location Map */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold text-[#5e606b]">
+              <div className="text-xs font-semibold text-[#4f5560]">
                 Real Field Photograph ({issue.category})
               </div>
-              <div className="rounded-[10px] overflow-hidden border border-[#d8dbe2] bg-[#171925] h-[220px]">
+              <div className="rounded-[10px] overflow-hidden border border-[#dfe2e6] bg-[#171925] h-[220px]">
                 <CivicRealImage
                   category={issue.category}
                   photoUrl={issue.photo_url}
@@ -1350,7 +1350,7 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold text-[#5e606b]">
+              <div className="text-xs font-semibold text-[#4f5560]">
                 Real-Time Reported GPS Location (Street &amp; Satellite)
               </div>
               <HaldiaSingleIssueMap
@@ -1377,7 +1377,7 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
                 )}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4f46c8] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8a5a00] hover:underline"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>Open full resolution real photograph in new tab</span>
@@ -1386,7 +1386,7 @@ export const TrackIssueView: React.FC<TrackIssueViewProps> = ({
           )}
 
           {/* Chronological Status Activity Log & Audit Trail */}
-          <div className="border-t border-[#d8dbe2] pt-5">
+          <div className="border-t border-[#dfe2e6] pt-5">
             <IssueActivityLog
               issueId={issue.id}
               currentStatus={issue.status}
